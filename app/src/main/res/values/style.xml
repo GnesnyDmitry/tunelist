@@ -35,6 +35,15 @@
         <item name="android:background">@drawable/ripple_for_btn</item>
     </style>
 
+    <style name="text_placeholder_for_search">
+        <item name="android:layout_gravity">center</item>
+        <item name="android:layout_marginTop">@dimen/size_16dp</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">@dimen/size_19sp</item>
+        <item name="android:textColor">@color/search_root_text</item>
+    </style>
+
     <style name="text_for_recycler">
         <item name="android:layout_width">wrap_content</item>
         <item name="android:layout_height">wrap_content</item>
