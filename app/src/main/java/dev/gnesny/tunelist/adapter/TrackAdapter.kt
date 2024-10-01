@@ -1,14 +1,20 @@
-package dev.gnesny.tunelist
+package dev.gnesny.tunelist.adapter
 
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
+import dev.gnesny.tunelist.TrackViewHolder
+import dev.gnesny.tunelist.model.Track
 
-class TrackAdapter() : RecyclerView.Adapter<TrackViewHolder>() {
+class TrackAdapter(
+    private val action: (Track) -> Unit
+) : RecyclerView.Adapter<TrackViewHolder>() {
+
 
     var trackList = ArrayList<Track>()
 
+
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TrackViewHolder =
-        TrackViewHolder(parent)
+        TrackViewHolder(parent, action)
 
 
     override fun getItemCount(): Int = trackList.size

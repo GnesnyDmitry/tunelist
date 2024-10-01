@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/search_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/search_root"
-    android:orientation="vertical"
     tools:context=".SearchActivity">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/search_root_toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        app:layout_constraintTop_toTopOf="parent"
         app:navigationIcon="@drawable/ic_back">
 
         <TextView
@@ -27,12 +27,14 @@
     </androidx.appcompat.widget.Toolbar>
 
     <FrameLayout
+        android:id="@+id/edittext_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="@dimen/size_16dp"
         android:layout_marginTop="@dimen/size_8sp"
         android:layout_marginEnd="@dimen/size_16dp"
-        android:layout_marginBottom="@dimen/size_8sp">
+        android:layout_marginBottom="@dimen/size_8sp"
+        app:layout_constraintTop_toBottomOf="@+id/search_root_toolbar">
 
         <androidx.appcompat.widget.AppCompatEditText
             android:id="@+id/edittext_search_root"
@@ -81,19 +83,19 @@
             style="@style/text_placeholder_for_search"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/text_for_placeholder_no_connection"/>
+            android:text="@string/text_for_placeholder_no_connection" />
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/btn_update"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
-            android:text="@string/text_for_btn_update"
-            android:textColor="@color/text_btn_update"
-            android:textAllCaps="false"
+            android:background="@drawable/ripple_for_btn_update"
             android:fontFamily="sans-serif"
-            android:textSize="@dimen/size_14sp"
-            android:background="@drawable/ripple_for_btn_update"/>
+            android:text="@string/text_for_btn_update"
+            android:textAllCaps="false"
+            android:textColor="@color/text_btn_update"
+            android:textSize="@dimen/size_14sp" />
     </LinearLayout>
 
     <LinearLayout
@@ -114,14 +116,56 @@
             style="@style/text_placeholder_for_search"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/text_for_placeholder_nothing_found"/>
+            android:text="@string/text_for_placeholder_nothing_found" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/header_search_root"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/size_46dp"
+        android:fontFamily="sans-serif"
+        android:text="@string/history_search"
+        android:textColor="@color/search_root_text"
+        android:textSize="@dimen/size_19sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/edittext_container"
+        tools:visibility="visible" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
         android:layout_marginTop="@dimen/size_16sp"
-        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constrainedHeight="true"
+        app:layout_constraintBottom_toTopOf="@+id/btn_clear_history"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/header_search_root"
+        app:layout_constraintVertical_bias="0.0"
+        app:layout_constraintVertical_chainStyle="packed" />
 
-</LinearLayout>
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btn_clear_history"
+        android:layout_width="wrap_content"
+        android:layout_height="36dp"
+        android:layout_marginBottom="@dimen/size_16dp"
+        android:background="@drawable/shape_clear_history_btn"
+        android:fontFamily="sans-serif-medium"
+        android:text="@string/clear_history"
+        android:textAllCaps="false"
+        android:textColor="@color/search_root_btn_text"
+        android:textSize="@dimen/size_14sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/recyclerView"
+        app:layout_constraintVertical_chainStyle="packed"
+        tools:visibility="visible" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
