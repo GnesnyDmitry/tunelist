@@ -9,4 +9,13 @@
     <string name="therms_use">Пользовательское соглашение</string>
     <string name="in_search">Вы попали в поиск</string>
     <string name="in_media">Вы попали в медиатеку</string>
+    <string name="share_app_text">Привет! Попробуй Tunelist: https://github.com/GnesnyDmitry/Playlist</string>
+    <string name="support_email">gnesnydmitry@gmail.com</string>
+    <string name="support_subject">Сообщение разработчикам и разработчицам приложения Tunelist</string>
+    <string name="support_body">Спасибо разработчикам и разработчицам за крутое приложение!</string>
+    <string name="no_email_client">Нет почтового клиента на устройстве</string>
+    <string name="url">https://github.com/GnesnyDmitry/Playlist</string>
+    <string name="text_for_placeholder_no_connection">Проблемы со связью \n\n Загрузка не удалась. Проверьте \n подключение к интернету</string>
+    <string name="text_for_placeholder_nothing_found">Ничего не нашлось</string>
+    <string name="text_for_btn_update">Обновить</string>
 </resources>

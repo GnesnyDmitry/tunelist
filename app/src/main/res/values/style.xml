@@ -12,11 +12,6 @@
         <item name="textAllCaps">false</item>
         <item name="android:textSize">@dimen/size_16dp</item>
         <item name="android:background">@drawable/no_border_btn</item>
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">@dimen/size_60dp</item>
-        <item name="android:gravity">start|center_vertical</item>
-        <item name="android:paddingStart">@dimen/size_16dp</item>
-        <item name="android:paddingEnd">@dimen/size_16dp</item>
         <item name="android:textColor">@color/settings_root_text</item>
         <item name="android:textFontWeight">400</item>
     </style>
@@ -38,5 +33,24 @@
         <item name="android:textColor">@color/activity_root_text</item>
         <item name="android:textFontWeight">500</item>
         <item name="android:background">@drawable/ripple_for_btn</item>
+    </style>
+
+    <style name="text_placeholder_for_search">
+        <item name="android:layout_gravity">center</item>
+        <item name="android:layout_marginTop">@dimen/size_16dp</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">@dimen/size_19sp</item>
+        <item name="android:textColor">@color/search_root_text</item>
+    </style>
+
+    <style name="text_for_recycler">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_gravity">center_vertical</item>
+        <item name="android:textSize">@dimen/size_11sp</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:maxLength">25</item>
     </style>
 </resources>
