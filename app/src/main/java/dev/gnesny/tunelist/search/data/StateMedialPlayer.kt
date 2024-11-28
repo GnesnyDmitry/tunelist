@@ -1,4 +1,4 @@
-package dev.gnesny.tunelist
+package dev.gnesny.tunelist.search.data
 
 enum class StateMedialPlayer {
     STATE_PLAYING,

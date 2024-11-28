@@ -1,5 +1,6 @@
-package dev.gnesny.tunelist.okhttp
+package dev.gnesny.tunelist.search.data.network
 
+import dev.gnesny.tunelist.search.data.dto.TrackResponse
 import retrofit2.Call
 import retrofit2.http.GET
 import retrofit2.http.Query

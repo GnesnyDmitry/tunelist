@@ -1,29 +1,26 @@
-package dev.gnesny.tunelist
+package dev.gnesny.tunelist.player.ui
 
-import android.media.MediaPlayer
 import android.os.Build
 import android.os.Bundle
-import android.widget.Button
 import android.widget.ImageView
-import androidx.activity.enableEdgeToEdge
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
+import dev.gnesny.tunelist.R
+import dev.gnesny.tunelist.creator.Creator
+import dev.gnesny.tunelist.search.ui.SearchActivity
 import dev.gnesny.tunelist.databinding.ActivityAudioPlayerBinding
-import dev.gnesny.tunelist.databinding.ActivityMainBinding
-import dev.gnesny.tunelist.model.Track
+import dev.gnesny.tunelist.domain.models.Track
+import dev.gnesny.tunelist.player.presentation.PlayerPresenter
+import dev.gnesny.tunelist.player.presentation.PlayerView
 import dev.gnesny.tunelist.tools.getTimeFormat
-import java.text.SimpleDateFormat
-import java.util.Locale
 
 class PlayerActivity : AppCompatActivity(), PlayerView {
 
     private lateinit var binding: ActivityAudioPlayerBinding
     private lateinit var btnPlay: ImageView
-    private var playButtonManager: PlayButtonManager? = null
+    private var presenter: PlayerPresenter? = null
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,15 +28,16 @@ class PlayerActivity : AppCompatActivity(), PlayerView {
         binding = ActivityAudioPlayerBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        binding.toolbar.setNavigationOnClickListener { finish() }
+        binding.toolbar.setNavigationOnClickListener { presenter?.onClickBtnBack() }
+
+        presenter = Creator.createPlayerPresenter(
+            view = this,
+            router = PlayerRouter(this)
+        )
 
         btnPlay = binding.btnPlay
 
-        val track =
-            requireNotNull(intent.getParcelableExtra(SearchActivity.TRACK_KEY, Track::class.java))
-
-        playButtonManager = PlayButtonManager(this)
-        playButtonManager?.sendTrackForManager(track)
+        val track = getTrack()
 
         track.let {
             binding.apply {
@@ -61,18 +59,18 @@ class PlayerActivity : AppCompatActivity(), PlayerView {
         }
 
         btnPlay.setOnClickListener {
-            playButtonManager?.onClickedBtn()
+            presenter?.onClickedBtnPlay()
         }
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        playButtonManager?.onDestroy()
+        presenter?.stopMediaPlayer()
     }
 
     override fun onPause() {
         super.onPause()
-        playButtonManager?.onPause()
+        presenter?.stopTrack()
     }
 
     override fun changeImageForPlayButton(image: Int) {
@@ -81,5 +79,15 @@ class PlayerActivity : AppCompatActivity(), PlayerView {
 
     override fun updateTrackTimer(time: Int) {
         binding.currentTime.text = time.getTimeFormat()
+    }
+
+    override fun getTrack(): Track {
+        val track: Track? = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            intent.getParcelableExtra(SearchActivity.TRACK_KEY, Track::class.java)
+        } else {
+            @Suppress("DEPRECATION")
+            intent.getParcelableExtra(SearchActivity.TRACK_KEY)
+        }
+        return requireNotNull(track)
     }
 }

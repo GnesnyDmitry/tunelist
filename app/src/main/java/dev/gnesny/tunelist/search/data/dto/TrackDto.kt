@@ -1,12 +1,10 @@
-package dev.gnesny.tunelist.model
+package dev.gnesny.tunelist.search.data.dto
 
 import android.os.Parcelable
-import com.google.gson.annotations.SerializedName
 import kotlinx.parcelize.Parcelize
-import java.io.Serializable
 
 @Parcelize
-data class Track(
+data class TrackDto(
     val trackId : Int,
     val trackName: String,
     val artistName: String,

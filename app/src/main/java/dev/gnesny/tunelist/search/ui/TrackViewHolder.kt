@@ -1,4 +1,4 @@
-package dev.gnesny.tunelist
+package dev.gnesny.tunelist.search.ui
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
@@ -7,7 +7,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
-import dev.gnesny.tunelist.model.Track
+import dev.gnesny.tunelist.R
+import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.tools.Debouncer
 import dev.gnesny.tunelist.tools.debounceClickListener
 import java.text.SimpleDateFormat

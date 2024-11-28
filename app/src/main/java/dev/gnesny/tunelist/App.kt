@@ -1,9 +1,9 @@
 package dev.gnesny.tunelist
 
 import android.app.Application
-import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
-import dev.gnesny.tunelist.preferenceStorage.TrackStorage
+import dev.gnesny.tunelist.search.data.TrackStorage
+import dev.gnesny.tunelist.setting.SHARED_PREFERENCE_THEME
 import com.google.gson.Gson
 
 class App : Application() {
