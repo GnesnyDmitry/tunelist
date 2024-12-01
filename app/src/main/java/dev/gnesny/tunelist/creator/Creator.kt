@@ -1,5 +1,6 @@
 package dev.gnesny.tunelist.creator
 
+import android.content.SharedPreferences
 import dev.gnesny.tunelist.player.domain.api.PlayerInteractor
 import dev.gnesny.tunelist.player.domain.PlayerInteractorImpl
 import dev.gnesny.tunelist.player.domain.api.PlayerRepository
@@ -16,6 +17,13 @@ import dev.gnesny.tunelist.search.domain.TrackInteractorImpl
 import dev.gnesny.tunelist.search.presentation.SearchPresenter
 import dev.gnesny.tunelist.search.ui.SearchRouter
 import dev.gnesny.tunelist.search.presentation.SearchView
+import dev.gnesny.tunelist.setting.data.SettingsRepositoryImpl
+import dev.gnesny.tunelist.setting.domain.SettingsInteractorImpl
+import dev.gnesny.tunelist.setting.domain.api.SettingsInteractor
+import dev.gnesny.tunelist.setting.domain.api.SettingsRepository
+import dev.gnesny.tunelist.setting.presentation.SettingsPresenter
+import dev.gnesny.tunelist.setting.ui.SettingsRouter
+import dev.gnesny.tunelist.setting.presentation.SettingsView
 
 object Creator {
 
@@ -48,6 +56,22 @@ object Creator {
             view = view,
             router = router,
             interactor = providePlayerInteractor()
+        )
+    }
+
+    private fun getSettingsRepository(sharedPreferences: SharedPreferences): SettingsRepository {
+        return SettingsRepositoryImpl(sharedPreferences)
+    }
+
+    private fun provideSettingsInteractor(sharedPreferences: SharedPreferences): SettingsInteractor {
+        return SettingsInteractorImpl(getSettingsRepository(sharedPreferences))
+    }
+
+    fun createSettingsPresenter(view: SettingsView, router: SettingsRouter, sharedPreferences: SharedPreferences): SettingsPresenter {
+        return SettingsPresenter(
+            view = view,
+            router = router,
+            interactor = provideSettingsInteractor(sharedPreferences)
         )
     }
 }

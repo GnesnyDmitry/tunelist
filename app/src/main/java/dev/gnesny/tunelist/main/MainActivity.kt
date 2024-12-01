@@ -10,7 +10,7 @@ import androidx.core.view.WindowInsetsCompat
 import dev.gnesny.tunelist.media.MediaActivity
 import dev.gnesny.tunelist.R
 import dev.gnesny.tunelist.search.ui.SearchActivity
-import dev.gnesny.tunelist.setting.SettingsActivity
+import dev.gnesny.tunelist.setting.ui.SettingsActivity
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {

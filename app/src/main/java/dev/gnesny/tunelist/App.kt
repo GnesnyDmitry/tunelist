@@ -3,7 +3,8 @@ package dev.gnesny.tunelist
 import android.app.Application
 import androidx.appcompat.app.AppCompatDelegate
 import dev.gnesny.tunelist.search.data.TrackStorage
-import dev.gnesny.tunelist.setting.SHARED_PREFERENCE_THEME
+import dev.gnesny.tunelist.tools.SHARED_PREFERENCE_THEME
+import dev.gnesny.tunelist.tools.THEME_KEY
 import com.google.gson.Gson
 
 class App : Application() {
@@ -20,7 +21,7 @@ class App : Application() {
 
         val sharedPrefs = getSharedPreferences(SHARED_PREFERENCE_THEME, MODE_PRIVATE)
 
-        switchTheme(sharedPrefs.getBoolean("THEME_STATE", false))
+        switchTheme(sharedPrefs.getBoolean(THEME_KEY, false))
     }
 
     fun switchTheme(darkThemeEnabled: Boolean) {
