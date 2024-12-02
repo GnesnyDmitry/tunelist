@@ -13,7 +13,6 @@ import androidx.core.view.WindowInsetsCompat
 import dev.gnesny.tunelist.R
 import dev.gnesny.tunelist.creator.Creator
 import dev.gnesny.tunelist.setting.presentation.SettingsView
-import dev.gnesny.tunelist.tools.SHARED_PREFERENCE_THEME
 import com.google.android.material.switchmaterial.SwitchMaterial
 
 
@@ -32,8 +31,6 @@ class SettingsActivity : AppCompatActivity(), SettingsView {
             insets
         }
 
-        val sharedPrefsTheme = getSharedPreferences(SHARED_PREFERENCE_THEME, MODE_PRIVATE)
-
         val toolbarSettings = findViewById<Toolbar>(R.id.settings_root_toolbar)
         val btnShareApp = findViewById<Button>(R.id.btn_share_app)
         val btnContactSupport = findViewById<Button>(R.id.btn_contact_support)
@@ -43,9 +40,7 @@ class SettingsActivity : AppCompatActivity(), SettingsView {
         val presenter = Creator.createSettingsPresenter(
             view = this,
             router = SettingsRouter(this),
-            sharedPreferences = sharedPrefsTheme
         )
-        presenter.setTheme()
 
         toolbarSettings.setNavigationOnClickListener {
             presenter.onClickedBack()
@@ -62,6 +57,9 @@ class SettingsActivity : AppCompatActivity(), SettingsView {
         btnThermsUse.setOnClickListener {
             thermsUse()
         }
+
+        presenter.setThemeSwitcher()
+
         themeSwitcher.setOnClickListener {
             presenter.setNewSwitcherTheme()
         }

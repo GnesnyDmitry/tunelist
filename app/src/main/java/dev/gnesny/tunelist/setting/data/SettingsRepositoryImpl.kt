@@ -1,17 +1,21 @@
 package dev.gnesny.tunelist.setting.data
 
 import android.content.SharedPreferences
+import android.content.res.Resources.Theme
+import dev.gnesny.tunelist.App
 import dev.gnesny.tunelist.setting.domain.api.SettingsRepository
 import dev.gnesny.tunelist.tools.THEME_KEY
 
-class SettingsRepositoryImpl(private val sharedPreferences: SharedPreferences) : SettingsRepository {
+class SettingsRepositoryImpl() : SettingsRepository {
+
+    private val themeSwitcher = App.instance.themeSwitcher
 
     override fun isDarkThemeEnable(): Boolean {
-        return sharedPreferences.getBoolean(THEME_KEY, false)
+        return themeSwitcher.getTheme()
     }
 
     override fun setDarkTheme(enable: Boolean) {
-        sharedPreferences.edit().putBoolean(THEME_KEY, enable).apply()
+        themeSwitcher.setTheme(enable)
     }
 
 }
