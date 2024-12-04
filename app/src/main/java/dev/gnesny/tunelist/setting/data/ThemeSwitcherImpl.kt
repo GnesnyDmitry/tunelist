@@ -1,11 +1,14 @@
 package dev.gnesny.tunelist.setting.data
 
+import android.content.Context.MODE_PRIVATE
 import android.content.SharedPreferences
 import androidx.appcompat.app.AppCompatDelegate
+import dev.gnesny.tunelist.App
 import dev.gnesny.tunelist.tools.THEME_KEY
 
-class ThemeSwitcherImpl(private val sharedPreferences: SharedPreferences) :
-    ThemeSwitcher {
+class ThemeSwitcherImpl(
+    private val sharedPreferences: SharedPreferences
+) : ThemeSwitcher {
 
     init {
         switchTheme(getTheme())

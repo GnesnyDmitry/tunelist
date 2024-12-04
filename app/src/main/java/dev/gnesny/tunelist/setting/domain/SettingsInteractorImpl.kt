@@ -4,7 +4,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import dev.gnesny.tunelist.setting.domain.api.SettingsInteractor
 import dev.gnesny.tunelist.setting.domain.api.SettingsRepository
 
-class SettingsInteractorImpl(private val settingsRepository: SettingsRepository) : SettingsInteractor {
+class SettingsInteractorImpl (private val settingsRepository: SettingsRepository) : SettingsInteractor {
     override fun getCurrentThemeState(): Boolean {
         return settingsRepository.isDarkThemeEnable()
     }

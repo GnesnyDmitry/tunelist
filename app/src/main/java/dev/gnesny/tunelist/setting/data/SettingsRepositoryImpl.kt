@@ -6,9 +6,9 @@ import dev.gnesny.tunelist.App
 import dev.gnesny.tunelist.setting.domain.api.SettingsRepository
 import dev.gnesny.tunelist.tools.THEME_KEY
 
-class SettingsRepositoryImpl() : SettingsRepository {
-
-    private val themeSwitcher = App.instance.themeSwitcher
+class SettingsRepositoryImpl(
+    private val themeSwitcher: ThemeSwitcher
+) : SettingsRepository {
 
     override fun isDarkThemeEnable(): Boolean {
         return themeSwitcher.getTheme()

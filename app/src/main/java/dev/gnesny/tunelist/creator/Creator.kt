@@ -1,6 +1,8 @@
 package dev.gnesny.tunelist.creator
 
+import android.content.Context.MODE_PRIVATE
 import android.content.SharedPreferences
+import dev.gnesny.tunelist.App
 import dev.gnesny.tunelist.player.domain.api.PlayerInteractor
 import dev.gnesny.tunelist.player.domain.PlayerInteractorImpl
 import dev.gnesny.tunelist.player.domain.api.PlayerRepository
@@ -18,6 +20,8 @@ import dev.gnesny.tunelist.search.presentation.SearchPresenter
 import dev.gnesny.tunelist.search.ui.SearchRouter
 import dev.gnesny.tunelist.search.presentation.SearchView
 import dev.gnesny.tunelist.setting.data.SettingsRepositoryImpl
+import dev.gnesny.tunelist.setting.data.ThemeSwitcher
+import dev.gnesny.tunelist.setting.data.ThemeSwitcherImpl
 import dev.gnesny.tunelist.setting.domain.SettingsInteractorImpl
 import dev.gnesny.tunelist.setting.domain.api.SettingsInteractor
 import dev.gnesny.tunelist.setting.domain.api.SettingsRepository
@@ -26,6 +30,12 @@ import dev.gnesny.tunelist.setting.ui.SettingsRouter
 import dev.gnesny.tunelist.setting.presentation.SettingsView
 
 object Creator {
+
+    private const val SHARED_PREFERENCE_THEME = "tracks_preferences"
+
+    private val sharedPreferenceTheme = App.instance.getSharedPreferences(SHARED_PREFERENCE_THEME, MODE_PRIVATE)
+
+    private val themeSwitcher = ThemeSwitcherImpl(sharedPreferenceTheme)
 
     private fun getTracksRepository(): TrackRepository {
         return TrackRepositoryImpl(RetrofitNetworkClient(), DtoTrackMapper())
@@ -59,11 +69,15 @@ object Creator {
         )
     }
 
-    private fun getSettingsRepository(): SettingsRepository {
-        return SettingsRepositoryImpl()
+    private fun getThemeSwitcher(): ThemeSwitcher {
+        return ThemeSwitcherImpl(sharedPreferenceTheme)
     }
 
-    private fun provideSettingsInteractor(): SettingsInteractor {
+    private fun getSettingsRepository(): SettingsRepository {
+        return SettingsRepositoryImpl(getThemeSwitcher())
+    }
+
+    fun provideSettingsInteractor(): SettingsInteractor {
         return SettingsInteractorImpl(getSettingsRepository())
     }
 
