@@ -15,6 +15,7 @@ import dev.gnesny.tunelist.databinding.ActivityAudioPlayerBinding
 import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.player.presentation.PlayerViewModel
 import dev.gnesny.tunelist.player.ui.model.PlayButtonState
+import dev.gnesny.tunelist.player.ui.model.PlayerViewState
 import dev.gnesny.tunelist.tools.getTimeFormat
 
 class PlayerActivity : AppCompatActivity() {
@@ -64,30 +65,36 @@ class PlayerActivity : AppCompatActivity() {
 
         viewModel.playBtnStateLiveData().observe(this) { state ->
             when (state) {
-                PlayButtonState.PREPARED -> {
-                    changeImageForPlayButton(R.drawable.player_play)
+                is PlayerViewState.PlayBtn -> {
+                    when (state.state) {
+                        PlayButtonState.PREPARED -> {
+                            updateTrackTimer(0)
+                            changeImageForPlayButton(R.drawable.player_play)
+                        }
+                        PlayButtonState.PLAY -> {
+                            changeImageForPlayButton(R.drawable.player_pause)
+                        }
+                        PlayButtonState.PAUSE -> {
+                            changeImageForPlayButton(R.drawable.player_play)
+                        }
+                    }
                 }
-                PlayButtonState.PLAY -> {
-                    changeImageForPlayButton(R.drawable.player_pause)
-                }
-                PlayButtonState.PAUSE -> {
-                    changeImageForPlayButton(R.drawable.player_play)
+                is PlayerViewState.TrackTime -> {
+                    updateTrackTimer(state.state)
                 }
             }
         }
-
-        viewModel.timeStateLiveData().observe(this) { updateTrackTimer(it)}
     }
-
-
 
     override fun onPause() {
         super.onPause()
         viewModel.stopTrack()
     }
 
-    private fun changeImageForPlayButton(image: Int) {
-        btnPlay.setImageResource(image)
+    private fun changeImageForPlayButton(image: Int?) {
+        image?.let {
+            btnPlay.setImageResource(image)
+        }
     }
 
     private fun updateTrackTimer(time: Int) {
