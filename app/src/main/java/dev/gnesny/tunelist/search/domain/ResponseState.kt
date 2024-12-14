@@ -1,6 +1,7 @@
 package dev.gnesny.tunelist.search.domain
 
 import dev.gnesny.tunelist.domain.models.Track
+import dev.gnesny.tunelist.search.ui.model.ClearBtnState
 
 sealed interface ResponseState {
     data class Content(val data: List<Track>) : ResponseState

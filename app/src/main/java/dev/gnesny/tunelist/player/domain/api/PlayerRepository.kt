@@ -1,10 +1,10 @@
 package dev.gnesny.tunelist.player.domain.api
 
-import dev.gnesny.tunelist.search.data.StateMedialPlayer
+import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
 
 interface PlayerRepository {
 
-    var state: StateMedialPlayer
+    var state: MediaPlayerState
 
     fun prepareMediaPlayer(url: String)
     fun startTrack()
