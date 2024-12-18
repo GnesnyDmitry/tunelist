@@ -5,10 +5,6 @@ import android.os.Looper
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import dev.gnesny.tunelist.creator.Creator
 import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
 import dev.gnesny.tunelist.player.domain.api.PlayerInteractor
 import dev.gnesny.tunelist.player.ui.model.PlayButtonState
@@ -62,14 +58,5 @@ class PlayerViewModel(private val interactor: PlayerInteractor): ViewModel() {
                 handler.postDelayed(this, DELAY300L)
             }
         })
-    }
-
-    companion object {
-        fun factory(): ViewModelProvider.Factory =
-            viewModelFactory {
-                initializer {
-                    PlayerViewModel(interactor = Creator.providePlayerInteractor())
-                }
-            }
     }
 }

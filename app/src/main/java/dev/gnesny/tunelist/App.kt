@@ -1,28 +1,38 @@
 package dev.gnesny.tunelist
 
 import android.app.Application
-import dev.gnesny.tunelist.creator.Creator
+import android.content.Context
+import dev.gnesny.tunelist.di.playerModule
+import dev.gnesny.tunelist.di.searchModule
+import dev.gnesny.tunelist.di.settingModule
+import dev.gnesny.tunelist.setting.data.ThemeSwitcherImpl
 import dev.gnesny.tunelist.setting.domain.api.SettingsInteractor
 import com.google.gson.Gson
+import org.koin.android.ext.android.get
+import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.startKoin
 
 
 class App : Application() {
 
     internal val gson = Gson()
-    internal lateinit var themeSwitcher: SettingsInteractor
+    internal lateinit var themeSwitcher: ThemeSwitcherImpl
 
 
     override fun onCreate() {
         super.onCreate()
 
+        startKoin {
+            androidContext(this@App)
+            modules(searchModule, playerModule, settingModule)
+        }
+
         instance = this
 
-        themeSwitcher = Creator.provideSettingsInteractor()
+        themeSwitcher = ThemeSwitcherImpl(getSharedPreferences("app_preference", MODE_PRIVATE))
     }
 
     companion object {
-        const val TRACKS_PREFERENCES = "tracks_preferences"
         lateinit var instance: App
-
     }
 }
