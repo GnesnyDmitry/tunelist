@@ -10,19 +10,16 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import dev.gnesny.tunelist.databinding.ActivitySearchBinding
 import dev.gnesny.tunelist.domain.models.Track
+import dev.gnesny.tunelist.player.presentation.PlayerViewModel
 import dev.gnesny.tunelist.search.presentation.SearchViewModel
 import dev.gnesny.tunelist.search.ui.model.ClearBtnState
 import dev.gnesny.tunelist.search.ui.model.SearchViewState
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class SearchActivity : AppCompatActivity() {
 
     private val binding by lazy { ActivitySearchBinding.inflate(layoutInflater) }
-    private val viewModel by lazy {
-        ViewModelProvider(
-            this,
-            SearchViewModel.factory()
-        )[SearchViewModel::class.java]
-    }
+    private val viewModel by viewModel<SearchViewModel>()
     private val trackAdapter = TrackAdapter()
     private val router = SearchRouter(this)
 

@@ -3,33 +3,31 @@ package dev.gnesny.tunelist.player.ui
 import android.os.Build
 import android.os.Bundle
 import android.widget.ImageView
-import android.widget.Toast
 import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
-import androidx.lifecycle.ViewModelProvider
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import dev.gnesny.tunelist.R
 import dev.gnesny.tunelist.search.ui.SearchActivity
 import dev.gnesny.tunelist.databinding.ActivityAudioPlayerBinding
+import dev.gnesny.tunelist.databinding.ActivitySearchBinding
 import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.player.presentation.PlayerViewModel
 import dev.gnesny.tunelist.player.ui.model.PlayButtonState
 import dev.gnesny.tunelist.player.ui.model.PlayerViewState
 import dev.gnesny.tunelist.tools.getTimeFormat
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class PlayerActivity : AppCompatActivity() {
 
-    private lateinit var binding: ActivityAudioPlayerBinding
+    private val binding by lazy { ActivityAudioPlayerBinding.inflate(layoutInflater) }
     private lateinit var btnPlay: ImageView
-    private val viewModel by lazy { ViewModelProvider(this,
-        PlayerViewModel.factory())[PlayerViewModel::class.java] }
+    private val viewModel by viewModel<PlayerViewModel>()
     private val router = PlayerRouter(this)
 
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityAudioPlayerBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         binding.toolbar.setNavigationOnClickListener { router.goBack() }
@@ -90,6 +88,7 @@ class PlayerActivity : AppCompatActivity() {
         super.onPause()
         viewModel.stopTrack()
     }
+
 
     private fun changeImageForPlayButton(image: Int?) {
         image?.let {
