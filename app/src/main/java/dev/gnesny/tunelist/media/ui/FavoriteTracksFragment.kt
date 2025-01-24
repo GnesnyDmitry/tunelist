@@ -1,4 +1,4 @@
-package dev.gnesny.tunelist.media
+package dev.gnesny.tunelist.media.ui
 
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -8,9 +8,6 @@ import androidx.fragment.app.Fragment
 import dev.gnesny.tunelist.R
 
 class FavoriteTracksFragment : Fragment() {
-
-
-
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

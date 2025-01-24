@@ -1,4 +1,4 @@
-package dev.gnesny.tunelist.media
+package dev.gnesny.tunelist.media.ui
 
 import android.os.Bundle
 import androidx.fragment.app.Fragment

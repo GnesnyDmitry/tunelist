@@ -3,22 +3,22 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".media.PlaylistsFragment">
+    tools:context=".media.ui.PlaylistsFragment">
 
     <!-- TODO: Update blank fragment layout -->
 
     <androidx.appcompat.widget.AppCompatButton
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:background="@drawable/ripple_for_rounded_btn"
-        android:text="@string/new_playlist"
-        android:textAllCaps="false"
-        android:fontFamily="sans-serif-medium"
-        android:textSize="@dimen/size_14sp"
-        android:textColor="@color/text_for_rounded_btn"
         android:layout_gravity="center_horizontal"
         android:layout_marginTop="@dimen/size_24dp"
-        android:padding="@dimen/size_10dp"/>
+        android:background="@drawable/ripple_for_rounded_btn"
+        android:fontFamily="sans-serif-medium"
+        android:padding="@dimen/size_10dp"
+        android:text="@string/new_playlist"
+        android:textAllCaps="false"
+        android:textColor="@color/text_for_rounded_btn"
+        android:textSize="@dimen/size_14sp" />
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/placeholder_nothing_found"
@@ -35,13 +35,14 @@
             android:src="@drawable/ic_placeholder_nothing_found" />
 
         <TextView
-            style="@style/text_placeholder_for_search"
+            style="@style/text_for_media_fragments"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="@dimen/size_10dp"
+            android:layout_weight="500"
+            android:fontFamily="sans-serif-medium"
             android:text="@string/empty_playlist"
-            android:textSize="@dimen/size_19sp"
-            android:fontFamily="sans-serif-medium"/>
+            android:textSize="@dimen/size_19sp" />
 
     </androidx.appcompat.widget.LinearLayoutCompat>
 
