@@ -6,8 +6,12 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import dev.gnesny.tunelist.R
+import dev.gnesny.tunelist.player.presentation.PlayerViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class PlaylistsFragment : Fragment() {
+
+    private val viewModel by viewModel<PlayerViewModel>()
 
 
     override fun onCreateView(
