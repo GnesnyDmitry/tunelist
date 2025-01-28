@@ -8,13 +8,12 @@ import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import dev.gnesny.tunelist.R
-import dev.gnesny.tunelist.search.ui.SearchActivity
 import dev.gnesny.tunelist.databinding.ActivityAudioPlayerBinding
-import dev.gnesny.tunelist.databinding.ActivitySearchBinding
 import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.player.presentation.PlayerViewModel
 import dev.gnesny.tunelist.player.ui.model.PlayButtonState
 import dev.gnesny.tunelist.player.ui.model.PlayerViewState
+import dev.gnesny.tunelist.search.ui.SearchFrag
 import dev.gnesny.tunelist.tools.getTimeFormat
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -102,10 +101,10 @@ class PlayerActivity : AppCompatActivity() {
 
     private fun getTrack(): Track {
         val track: Track? = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-            intent.getParcelableExtra(SearchActivity.TRACK_KEY, Track::class.java)
+            intent.getParcelableExtra(SearchFrag.TRACK_KEY, Track::class.java)
         } else {
             @Suppress("DEPRECATION")
-            intent.getParcelableExtra(SearchActivity.TRACK_KEY)
+            intent.getParcelableExtra(SearchFrag.TRACK_KEY)
         }
         return requireNotNull(track)
     }
