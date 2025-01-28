@@ -7,7 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import dev.gnesny.tunelist.media.MediaActivity
+import dev.gnesny.tunelist.media.ui.MediaActivity
 import dev.gnesny.tunelist.R
 import dev.gnesny.tunelist.search.ui.SearchActivity
 import dev.gnesny.tunelist.setting.ui.SettingsActivity

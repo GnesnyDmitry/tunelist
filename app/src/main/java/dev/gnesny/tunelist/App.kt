@@ -2,6 +2,7 @@ package dev.gnesny.tunelist
 
 import android.app.Application
 import android.content.Context
+import dev.gnesny.tunelist.di.mediaModule
 import dev.gnesny.tunelist.di.playerModule
 import dev.gnesny.tunelist.di.searchModule
 import dev.gnesny.tunelist.di.settingModule
@@ -24,7 +25,7 @@ class App : Application() {
 
         startKoin {
             androidContext(this@App)
-            modules(searchModule, playerModule, settingModule)
+            modules(searchModule, playerModule, settingModule, mediaModule)
         }
 
         instance = this

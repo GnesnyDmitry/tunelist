@@ -83,4 +83,19 @@
         <item name="android:textSize">@dimen/size_13sp</item>
     </style>
 
+    <style name="text_for_media_fragments">
+        <item name="android:layout_gravity">center</item>
+        <item name="android:layout_marginTop">@dimen/size_16dp</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">@dimen/size_19sp</item>
+        <item name="android:textColor">@color/text_media_fragments</item>
+    </style>
+
+    <style name="TabTextStyle" parent="TextAppearance.Design.Tab">
+        <item name="textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
 </resources>
