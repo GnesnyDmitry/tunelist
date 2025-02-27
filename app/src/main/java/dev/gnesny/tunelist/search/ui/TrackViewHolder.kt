@@ -10,17 +10,15 @@ import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import dev.gnesny.tunelist.R
 import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.tools.Debouncer
-import dev.gnesny.tunelist.tools.debounceClickListener
 import java.text.SimpleDateFormat
 import java.util.Locale
 
 class TrackViewHolder(parent: ViewGroup,
-                      private val action: (Track) -> Unit
+                      private val action: (Track) -> Unit,
+                      private val debouncer: Debouncer
 ) : RecyclerView.ViewHolder(
     LayoutInflater.from(parent.context).inflate(R.layout.track_view, parent, false)
 ) {
-
-    private val debouncer = Debouncer()
 
     private val pictureTrack: ImageView = itemView.findViewById(R.id.picture_track)
     private val trackName: TextView = itemView.findViewById(R.id.song_name)
@@ -40,8 +38,7 @@ class TrackViewHolder(parent: ViewGroup,
             .into(pictureTrack)
 
         itemView.setOnClickListener {
-            println("qqq ${track.trackId}")
-            action.invoke(track) }
+            debouncer.onClick { action.invoke(track) } }
     }
 
     private fun formatTrackTime(trackTimeMillis: Int): String {
