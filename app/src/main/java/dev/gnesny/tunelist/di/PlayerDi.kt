@@ -1,6 +1,7 @@
 package dev.gnesny.tunelist.di
 
 import android.media.MediaPlayer
+import dev.gnesny.tunelist.db.Converter
 import dev.gnesny.tunelist.player.data.PlayerRepositoryImpl
 import dev.gnesny.tunelist.player.domain.PlayerInteractorImpl
 import dev.gnesny.tunelist.player.domain.api.PlayerInteractor
@@ -19,13 +20,15 @@ val playerModule = module {
 
     single<PlayerInteractor> {
         PlayerInteractorImpl(
-            medialPlayer = get()
+            playerRepository = get(),
         )
     }
 
     factory<PlayerRepository> {
         PlayerRepositoryImpl(
-            mediaPlayer = get()
+            mediaPlayer = get(),
+            tracksDataBase = get(),
+            converter = Converter()
         )
     }
 
