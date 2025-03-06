@@ -7,23 +7,24 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
-import androidx.core.content.ContextCompat.getSystemService
 import androidx.core.view.isVisible
 import androidx.core.widget.doOnTextChanged
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
-import dev.gnesny.tunelist.R
 import dev.gnesny.tunelist.databinding.FragmentSearchBinding
 import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.search.presentation.SearchViewModel
 import dev.gnesny.tunelist.search.ui.model.ClearBtnState
 import dev.gnesny.tunelist.search.ui.model.SearchViewState
+import dev.gnesny.tunelist.tools.Debouncer
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class SearchFrag : Fragment() {
 
     private lateinit var binding: FragmentSearchBinding
     private val viewModel by viewModel<SearchViewModel>()
-    private val trackAdapter = TrackAdapter()
+    private val  deboucer by lazy { Debouncer(viewLifecycleOwner.lifecycleScope) }
+    private val  trackAdapter by lazy { TrackAdapter(deboucer) }
     private val router by lazy { SearchRouter(this) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
