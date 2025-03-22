@@ -1,4 +1,4 @@
-package dev.gnesny.tunelist.db
+package dev.gnesny.tunelist.db.TracksDataBase
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
