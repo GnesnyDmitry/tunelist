@@ -1,36 +1,56 @@
 package dev.gnesny.tunelist.player.domain
 
+import dev.gnesny.tunelist.domain.models.Track
+import dev.gnesny.tunelist.media.domain.FavoriteTracksRepository
 import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
 import dev.gnesny.tunelist.player.domain.api.PlayerInteractor
 import dev.gnesny.tunelist.player.domain.api.PlayerRepository
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.Flow
+import kotlin.coroutines.coroutineContext
 
-class PlayerInteractorImpl(private val medialPlayer: PlayerRepository) : PlayerInteractor {
+class PlayerInteractorImpl(
+    private val playerRepository: PlayerRepository,
+) : PlayerInteractor {
+
+    override fun isFavorite(id: Int): Flow<Boolean> {
+        return playerRepository.isFavorite(id)
+    }
+
+    override suspend fun handleFavoritesTrack(track: Track) {
+          playerRepository.addToFavorites(track)
+    }
+
+    override suspend fun removeFromFavorites(track: Track) {
+            playerRepository.removeFromFavorites(track)
+    }
 
     override fun prepareMediaPlayer(url: String) {
-        medialPlayer.prepareMediaPlayer(url)
+        playerRepository.prepareMediaPlayer(url)
     }
 
     override fun startTrack() {
-        medialPlayer.startTrack()
+        playerRepository.startTrack()
     }
 
     override fun getTime(): Int {
-        return medialPlayer.getTime()
+        return playerRepository.getTime()
     }
 
     override fun onTrackEnd(action: () -> Unit) {
-        medialPlayer.setStopListener(action)
+        playerRepository.setStopListener(action)
     }
 
     override fun stopTrack() {
-        medialPlayer.stopTrack()
+        playerRepository.stopTrack()
     }
 
     override fun stopMediaPlayer() {
-        medialPlayer.stopMediaPlayer()
+        playerRepository.stopMediaPlayer()
     }
 
     override fun getState(): MediaPlayerState {
-        return medialPlayer.state
+        return playerRepository.state
     }
 }

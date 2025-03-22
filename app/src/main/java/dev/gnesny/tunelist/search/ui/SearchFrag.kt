@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import dev.gnesny.tunelist.databinding.FragmentSearchBinding
 import dev.gnesny.tunelist.domain.models.Track
+import dev.gnesny.tunelist.TrackAdapter
 import dev.gnesny.tunelist.search.presentation.SearchViewModel
 import dev.gnesny.tunelist.search.ui.model.ClearBtnState
 import dev.gnesny.tunelist.search.ui.model.SearchViewState
