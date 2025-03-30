@@ -1,8 +1,8 @@
-package dev.gnesny.tunelist.db
+package dev.gnesny.tunelist.db.TracksDataBase
 
 import dev.gnesny.tunelist.domain.models.Track
 
-class Converter {
+class TrackConverter {
 
     fun trackToEntity(track: Track): TrackEntity {
         return TrackEntity(

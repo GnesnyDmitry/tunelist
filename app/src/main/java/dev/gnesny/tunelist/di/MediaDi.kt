@@ -1,6 +1,6 @@
 package dev.gnesny.tunelist.di
 
-import dev.gnesny.tunelist.db.Converter
+import dev.gnesny.tunelist.db.TracksDataBase.TrackConverter
 import dev.gnesny.tunelist.media.data.FavoriteTracksRepositoryImpl
 import dev.gnesny.tunelist.media.domain.FavoriteTracksRepository
 import dev.gnesny.tunelist.media.domain.interactor.FavoriteTracksInteractor
@@ -16,7 +16,7 @@ val mediaModule = module {
     factory<FavoriteTracksRepository> {
         FavoriteTracksRepositoryImpl(
             tracksDataBase = get(),
-            converter = Converter()
+            trackConverter = TrackConverter()
         )
     }
 
@@ -28,10 +28,16 @@ val mediaModule = module {
 
     viewModel { MediaViewModel() }
 
-    viewModel { FavoriteTracksViewModel(
-        interactor = get()
-    ) }
+    viewModel {
+        FavoriteTracksViewModel(
+            interactor = get()
+        )
+    }
 
-    viewModel { PlaylistViewModel() }
+    viewModel {
+        PlaylistViewModel(
+            playlistDbInteractor = get()
+        )
+    }
 }
 

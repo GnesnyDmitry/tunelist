@@ -6,28 +6,42 @@
     app:startDestination="@id/mediaFrag">
 
     <fragment
+        android:id="@+id/albumFrag"
+        android:name="dev.gnesny.tunelist.creat_album.ui.CreatePlaylistFrag"
+        android:label="fragment_create_album"
+        tools:layout="@layout/fragment_create_playlist" />
+
+    <fragment
         android:id="@+id/searchFrag"
         android:name="dev.gnesny.tunelist.search.ui.SearchFrag"
         android:label="fragment_search"
         tools:layout="@layout/fragment_search" />
+
     <fragment
         android:id="@+id/settingFrag"
         android:name="dev.gnesny.tunelist.setting.ui.SettingFrag"
         android:label="fragment_setting"
         tools:layout="@layout/fragment_setting" />
+
     <fragment
-        android:id="@+id/mediaFrag"
-        android:name="dev.gnesny.tunelist.media.ui.MediaFrag"
-        android:label="fragment_media"
-        tools:layout="@layout/fragment_media" />
+        android:id="@+id/playlistsFragment"
+        android:name="dev.gnesny.tunelist.media.ui.PlaylistsFragment"
+        android:label="fragment_playlists"
+        tools:layout="@layout/fragment_playlists"/>
+
     <fragment
         android:id="@+id/favoriteTracksFragment"
         android:name="dev.gnesny.tunelist.media.ui.FavoriteTracksFragment"
         android:label="fragment_favorite_tracks"
         tools:layout="@layout/fragment_favorite_tracks" />
+
     <fragment
-        android:id="@+id/playlistsFragment"
-        android:name="dev.gnesny.tunelist.media.ui.PlaylistsFragment"
-        android:label="fragment_playlists"
-        tools:layout="@layout/fragment_playlists" />
+        android:id="@+id/mediaFrag"
+        android:name="dev.gnesny.tunelist.media.ui.MediaFrag"
+        android:label="fragment_media"
+        tools:layout="@layout/fragment_media">
+        <action
+            android:id="@+id/action_mediaFrag_to_albumFrag"
+            app:destination="@id/albumFrag" />
+    </fragment>
 </navigation>
