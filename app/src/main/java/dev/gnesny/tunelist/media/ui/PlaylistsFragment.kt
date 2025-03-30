@@ -5,16 +5,19 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.os.bundleOf
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.GridLayoutManager
-import dev.gnesny.tunelist.PlaylistAdapter
+import dev.gnesny.tunelist.PlaylistsAdapter
 import dev.gnesny.tunelist.R
 import dev.gnesny.tunelist.databinding.FragmentPlaylistsBinding
 import dev.gnesny.tunelist.domain.models.Playlist
 import dev.gnesny.tunelist.media.presentation.PlaylistViewModel
 import dev.gnesny.tunelist.media.ui.model.PlaylistViewState
+import dev.gnesny.tunelist.playlist.ui.model.PlaylistFrag
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -22,8 +25,7 @@ class PlaylistsFragment : Fragment(R.layout.fragment_playlists) {
 
     private val viewModel by viewModel<PlaylistViewModel>()
     private lateinit var binding: FragmentPlaylistsBinding
-    private val router by lazy {  }
-    private val playlistAdapter by lazy { PlaylistAdapter() }
+    private val playlistsAdapter by lazy { PlaylistsAdapter() }
 
 
     override fun onCreateView(
@@ -39,7 +41,15 @@ class PlaylistsFragment : Fragment(R.layout.fragment_playlists) {
 
         binding.recyclerView.apply {
             layoutManager = GridLayoutManager(requireContext(), 2)
-            adapter = playlistAdapter
+            adapter = playlistsAdapter
+        }
+
+        playlistsAdapter.action = { item ->
+            val id = item.id
+            findNavController().navigate(
+                resId = R.id.action_mediaFrag_to_playlistFrag,
+                args = bundleOf(PlaylistFrag.PLAYLIST_KEY to id)
+            )
         }
 
         viewLifecycleOwner.lifecycleScope.launch {
@@ -59,8 +69,8 @@ class PlaylistsFragment : Fragment(R.layout.fragment_playlists) {
     private fun showPlaylists(list: List<Playlist>) {
         binding.recyclerView.isVisible = true
         binding.placeholderNothingFound.isVisible = false
-        playlistAdapter.items = list as MutableList<Playlist>
-        playlistAdapter.notifyDataSetChanged()
+        playlistsAdapter.items = list as MutableList<Playlist>
+        playlistsAdapter.notifyDataSetChanged()
 
     }
 
@@ -71,7 +81,7 @@ class PlaylistsFragment : Fragment(R.layout.fragment_playlists) {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        playlistAdapter.action = null
+        playlistsAdapter.action = null
     }
 
     companion object {

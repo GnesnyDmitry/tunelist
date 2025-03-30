@@ -5,4 +5,4 @@ import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.tools.BaseAdapter
 import dev.gnesny.tunelist.tools.Debouncer
 
-class TrackAdapter: BaseAdapter<Track, TrackViewHolder>()
+open class TrackAdapter: BaseAdapter<Track, TrackViewHolder>()

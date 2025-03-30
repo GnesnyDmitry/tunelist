@@ -11,7 +11,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
-import dev.gnesny.tunelist.BottomSheetPlaylistAdapter
+import dev.gnesny.tunelist.playlistsBottomSheetAdapter
 import dev.gnesny.tunelist.R
 import dev.gnesny.tunelist.creat_album.ui.CreatePlaylistFrag
 import dev.gnesny.tunelist.databinding.ActivityAudioPlayerBinding
@@ -34,7 +34,7 @@ class PlayerActivity : AppCompatActivity() {
     private lateinit var btnPlay: ImageView
     private val viewModel by viewModel<PlayerViewModel>()
     private val router = PlayerRouter(this)
-    private val playlistAdapter by lazy { BottomSheetPlaylistAdapter() }
+    private val playlistAdapter by lazy { playlistsBottomSheetAdapter() }
     private val bottomSheetContainer by lazy { findViewById<ConstraintLayout>(R.id.bottom_sheet) }
     private val bottomSheetBehavior by lazy { BottomSheetBehavior.from(bottomSheetContainer) }
 
