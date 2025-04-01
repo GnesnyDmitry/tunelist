@@ -8,7 +8,6 @@ import android.view.ViewGroup
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.widget.doOnTextChanged
@@ -24,18 +23,17 @@ import dev.gnesny.tunelist.databinding.FragmentCreatePlaylistBinding
 import dev.gnesny.tunelist.domain.models.Playlist
 import dev.gnesny.tunelist.main.MainActivity
 import dev.gnesny.tunelist.tools.TRACK_KEY
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import dev.gnesny.tunelist.tools.getParcelableFromBundle
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-@RequiresApi(Build.VERSION_CODES.TIRAMISU)
 open class CreatePlaylistFrag : Fragment(R.layout.fragment_create_playlist) {
 
     protected lateinit var binding: FragmentCreatePlaylistBinding
     protected open val viewModel by viewModel<CreatePlaylistViewModel>()
-    protected val playlist by lazy { arguments?.getParcelable(TRACK_KEY, Playlist::class.java) }
+    protected val playlist by lazy { arguments?.getParcelableFromBundle(TRACK_KEY, Playlist::class.java) }
     private var dialogGoBack: AlertDialog? = null
 
     val pickMediaForPlaylist =
@@ -81,7 +79,10 @@ open class CreatePlaylistFrag : Fragment(R.layout.fragment_create_playlist) {
         viewLifecycleOwner.lifecycleScope.launch(Dispatchers.Main) {
             viewModel.uiStateFlow.collect { state ->
                 when (state) {
-                    is CreatePlaylistViewState.SavePlaylist -> { savePlaylist(state.name) }
+                    is CreatePlaylistViewState.SavePlaylist -> {
+                        savePlaylist(state.name)
+
+                    }
                     is CreatePlaylistViewState.Default -> {  }
                     is CreatePlaylistViewState.GoBack -> { goBack() }
                     is CreatePlaylistViewState.ShowDialog -> { dialogGoBack?.show() }

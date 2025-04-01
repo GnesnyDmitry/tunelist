@@ -1,9 +1,11 @@
 package dev.gnesny.tunelist.db.PlaylistDataBase
 
 import dev.gnesny.tunelist.domain.models.Playlist
+import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.domain.repository.PlaylistRepository
 import com.google.gson.Gson
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 class PlaylistRepositoryImpl(
@@ -21,13 +23,9 @@ class PlaylistRepositoryImpl(
             .map { playlist -> playlist.map { playlistConverter.playlistEntityToDomain(it) } }
     }
 
-    override suspend fun refreshPlaylist(playlist: Playlist) {
-        dataBase.playlistDao().updatePlaylistFields(
-            id = playlist.id,
-            trackList = Gson().toJson(playlist.trackList),
-            trackCount = playlist.trackList.size,
-            date = System.currentTimeMillis(),
-        )
+    override suspend fun updatePlaylistTracksCount(playlistId: Long) {
+        val count = dataBase.playlistDao().getTrackCount(playlistId).first()
+        dataBase.playlistDao().updateTrackCount(playlistId, count)
     }
 
     override suspend fun getPlaylist(id: Long): Playlist {
@@ -42,4 +40,26 @@ class PlaylistRepositoryImpl(
     override suspend fun updatePlaylist(id: Long, uri: String, name: String, description: String) {
         dataBase.playlistDao().updatePlaylist(id, uri, name, description)
     }
+
+    override suspend fun addTrack(track: Track, playlistId: Long) {
+        dataBase.playlistDao().insertTrack(playlistConverter.trackToEntity(track))
+        dataBase.playlistDao().addTrackToPlaylist(playlistConverter.addRelationForTrack(track.trackId, playlistId))
+        updatePlaylistTracksCount(playlistId)
+    }
+
+    override suspend fun removeTrack(playlistId: Long, trackId: Int) {
+        dataBase.playlistDao().removeTrack(playlistId, trackId.toString())
+        updatePlaylistTracksCount(playlistId)
+    }
+
+    override suspend fun getTracks(playlistId: Long): List<Track> {
+        val tracksEntity = dataBase.playlistDao().getTracksForPlaylist(playlistId)
+        return playlistConverter.fromEntityList(tracksEntity)
+    }
+
+    override suspend fun isTrackAlreadyInPlaylist(playlistId: Long, trackId: String): Boolean {
+        return dataBase.playlistDao().isTrackInPlaylist(playlistId, trackId) > 0
+    }
+
+
 }
