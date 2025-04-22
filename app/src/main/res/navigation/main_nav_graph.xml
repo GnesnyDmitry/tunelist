@@ -8,7 +8,7 @@
     <fragment
         android:id="@+id/albumFrag"
         android:name="dev.gnesny.tunelist.creat_album.ui.CreatePlaylistFrag"
-        android:label="fragment_create_album"
+        android:label="fragment_create_platlist"
         tools:layout="@layout/fragment_create_playlist" />
 
     <fragment
@@ -27,7 +27,11 @@
         android:id="@+id/playlistsFragment"
         android:name="dev.gnesny.tunelist.media.ui.PlaylistsFragment"
         android:label="fragment_playlists"
-        tools:layout="@layout/fragment_playlists"/>
+        tools:layout="@layout/fragment_playlists">
+        <action
+            android:id="@+id/action_playlistsFragment_to_playlistFrag"
+            app:destination="@id/playlistFrag" />
+    </fragment>
 
     <fragment
         android:id="@+id/favoriteTracksFragment"
@@ -43,5 +47,28 @@
         <action
             android:id="@+id/action_mediaFrag_to_albumFrag"
             app:destination="@id/albumFrag" />
+        <action
+            android:id="@+id/action_mediaFrag_to_playlistFrag"
+            app:destination="@id/playlistFrag" />
     </fragment>
+    <fragment
+        android:id="@+id/playlistFrag"
+        android:name="dev.gnesny.tunelist.playlist.ui.model.PlaylistFrag"
+        android:label="PlaylistFrag"
+        tools:layout="@layout/fragment_playlist">
+        <action
+            android:id="@+id/action_playlistFrag_to_playerActivity"
+            app:destination="@id/playerActivity" />
+        <action
+            android:id="@+id/action_playlistFrag_to_editPlaylistFrag"
+            app:destination="@id/editPlaylistFrag" />
+    </fragment>
+    <activity
+        android:id="@+id/playerActivity"
+        android:name="dev.gnesny.tunelist.player.ui.PlayerActivity"
+        android:label="PlayerActivity" />
+    <fragment
+        android:id="@+id/editPlaylistFrag"
+        android:name="dev.gnesny.tunelist.edit_playlist.ui.EditPlaylistFrag"
+        android:label="EditPlaylistFrag" />
 </navigation>
