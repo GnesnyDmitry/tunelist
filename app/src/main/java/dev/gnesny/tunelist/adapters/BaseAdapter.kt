@@ -1,11 +1,10 @@
-package dev.gnesny.tunelist.tools
+package dev.gnesny.tunelist.adapters
 
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import dev.gnesny.tunelist.PlaylistsViewHolder
 import dev.gnesny.tunelist.domain.models.Track
-import dev.gnesny.tunelist.TrackViewHolder
 import dev.gnesny.tunelist.domain.models.Playlist
+import dev.gnesny.tunelist.tools.ItemViewType
 
 
 abstract class BaseAdapter<T, VH: BaseViewHolder<T>>(

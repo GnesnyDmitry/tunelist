@@ -10,8 +10,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.findNavController
 import androidx.navigation.fragment.findNavController
-import androidx.recyclerview.widget.GridLayoutManager
-import dev.gnesny.tunelist.PlaylistsAdapter
+import dev.gnesny.tunelist.adapters.PlaylistsAdapter
 import dev.gnesny.tunelist.R
 import dev.gnesny.tunelist.databinding.FragmentPlaylistsBinding
 import dev.gnesny.tunelist.domain.models.Playlist

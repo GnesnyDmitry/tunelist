@@ -1,4 +1,4 @@
-package dev.gnesny.tunelist
+package dev.gnesny.tunelist.adapters
 
 class PlaylistBottomSheetAdapter: TrackAdapter() {
 

@@ -1,12 +1,12 @@
-package dev.gnesny.tunelist
+package dev.gnesny.tunelist.adapters
 
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
+import dev.gnesny.tunelist.R
 import dev.gnesny.tunelist.domain.models.Playlist
-import dev.gnesny.tunelist.tools.BaseViewHolder
 
 class PlaylistsViewHolder(
     parent: ViewGroup,

@@ -11,12 +11,11 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import dev.gnesny.tunelist.TrackAdapter
+import dev.gnesny.tunelist.adapters.TrackAdapter
 import dev.gnesny.tunelist.databinding.FragmentFavoriteTracksBinding
 import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.media.presentation.FavoriteTracksViewModel
 import dev.gnesny.tunelist.search.ui.SearchRouter
-import dev.gnesny.tunelist.tools.Debouncer
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
