@@ -9,15 +9,13 @@ import android.view.ViewGroup
 import android.view.inputmethod.InputMethodManager
 import androidx.core.view.isVisible
 import androidx.core.widget.doOnTextChanged
-import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import dev.gnesny.tunelist.databinding.FragmentSearchBinding
 import dev.gnesny.tunelist.domain.models.Track
-import dev.gnesny.tunelist.TrackAdapter
+import dev.gnesny.tunelist.adapters.TrackAdapter
 import dev.gnesny.tunelist.search.presentation.SearchViewModel
 import dev.gnesny.tunelist.search.ui.model.ClearBtnState
 import dev.gnesny.tunelist.search.ui.model.SearchViewState
-import dev.gnesny.tunelist.tools.Debouncer
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class SearchFrag : Fragment() {

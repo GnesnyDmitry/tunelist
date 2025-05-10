@@ -1,8 +1,7 @@
-package dev.gnesny.tunelist
+package dev.gnesny.tunelist.player.ui
 
 import android.content.Context
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.RectF
 import android.graphics.drawable.VectorDrawable
@@ -10,6 +9,7 @@ import android.util.AttributeSet
 import android.view.MotionEvent
 import android.view.View
 import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat
+import dev.gnesny.tunelist.R
 
 class PlaybackButtonView @JvmOverloads constructor(
     context: Context,
