@@ -13,6 +13,7 @@ import dev.gnesny.tunelist.search.domain.TrackInteractorImpl
 import dev.gnesny.tunelist.search.domain.api.TrackInteractor
 import dev.gnesny.tunelist.search.domain.api.TrackRepository
 import dev.gnesny.tunelist.search.presentation.SearchViewModel
+import dev.gnesny.tunelist.search.ui.SearchScreenUiStateMapper
 import com.google.gson.Gson
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
@@ -24,7 +25,8 @@ val searchModule = module {
 
     viewModel<SearchViewModel> {
         SearchViewModel(
-            searchInteractor = get()
+            searchInteractor = get(),
+            searchScreenUiStateMapper = SearchScreenUiStateMapper()
         )
     }
 
