@@ -5,7 +5,7 @@ import dev.gnesny.tunelist.search.domain.ResponseState
 import kotlinx.coroutines.flow.Flow
 
 interface TrackRepository {
-    fun searchTrack(expression: String): Flow<ResponseState>
+    suspend fun searchTrack(expression: String): ResponseState
     fun getTracksFromLocalStorage(key: String): MutableList<Track>
     fun clearTrackLocalStorage(key: String)
     fun saveTrackToLocalStorage(key: String, list: MutableList<Track>)

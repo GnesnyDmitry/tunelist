@@ -1,8 +1,10 @@
 package dev.gnesny.tunelist.search.ui
 
+import androidx.compose.runtime.Immutable
 import dev.gnesny.tunelist.R
 import dev.gnesny.tunelist.domain.models.Track
 
+@Immutable
 data class SearchScreenUiState(
     val isPlaceholderVisible: Boolean = false,
     val placeholder: Int = R.drawable.ic_placeholder_nothing_found,
