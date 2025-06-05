@@ -7,7 +7,9 @@ import dev.gnesny.tunelist.media.domain.interactor.FavoriteTracksInteractor
 import dev.gnesny.tunelist.media.domain.interactor.FavoriteTracksInteractorIpml
 import dev.gnesny.tunelist.media.presentation.FavoriteTracksViewModel
 import dev.gnesny.tunelist.media.presentation.MediaViewModel
-import dev.gnesny.tunelist.media.presentation.PlaylistViewModel
+import dev.gnesny.tunelist.media.presentation.PlaylistsViewModel
+import dev.gnesny.tunelist.media.ui.FavoriteTracksUiStateMapper
+import dev.gnesny.tunelist.media.ui.PlaylistScreenUiStateMapper
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
 
@@ -30,13 +32,15 @@ val mediaModule = module {
 
     viewModel {
         FavoriteTracksViewModel(
-            interactor = get()
+            interactor = get(),
+            favoriteTracksUiStateMapper = FavoriteTracksUiStateMapper()
         )
     }
 
     viewModel {
-        PlaylistViewModel(
-            playlistDbInteractor = get()
+        PlaylistsViewModel(
+            playlistDbInteractor = get(),
+            playlistScreenUiStateMapper = PlaylistScreenUiStateMapper()
         )
     }
 }
