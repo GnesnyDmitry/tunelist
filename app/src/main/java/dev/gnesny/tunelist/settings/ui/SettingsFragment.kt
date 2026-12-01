@@ -10,14 +10,14 @@ import dev.gnesny.tunelist.settings.presentation.SettingsViewModel
 import dev.gnesny.tunelist.theme.TunelistTheme
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-class SettingFragment : Fragment() {
+class SettingsFragment : Fragment() {
 
     private val viewModel by viewModel<SettingsViewModel>()
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View? {
         return ComposeView(requireContext()).apply {
             setContent {
-                TunelistTheme { SettingScreen(viewModel) }
+                TunelistTheme { SettingsScreen(viewModel) }
             }
         }
     }

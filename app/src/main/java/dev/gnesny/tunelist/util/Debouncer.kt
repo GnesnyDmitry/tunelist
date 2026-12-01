@@ -7,7 +7,7 @@ import kotlinx.coroutines.launch
 
 class Debouncer(
     private val coroutineScope: CoroutineScope,
-    private val delay: Long = DELAY300L,
+    private val delay: Long = CLICK_DEBOUNCE_MS,
 ) {
     private var job: Job? = null
     private var available = true
@@ -26,7 +26,7 @@ class Debouncer(
 }
 
 fun <T> debounce(
-    delayMillis: Long = DELAY800L,
+    delayMillis: Long = ACTION_DEBOUNCE_MS,
     coroutineScope: CoroutineScope,
     deferredUsing: Boolean = false,
     action: (T) -> Unit,

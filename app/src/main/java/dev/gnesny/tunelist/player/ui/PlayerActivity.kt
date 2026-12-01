@@ -14,7 +14,9 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.google.android.material.bottomsheet.BottomSheetBehavior
@@ -132,11 +134,13 @@ class PlayerActivity : AppCompatActivity() {
             }
         }
 
-        viewModel.btnLikeLiveData().observe(this) { state ->
-            if (state) {
-                binding.btnLike.setImageResource(R.drawable.player_like)
-            } else {
-                binding.btnLike.setImageResource(R.drawable.player_dislike)
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.isFavorite.collect { isFavorite ->
+                    binding.btnLike.setImageResource(
+                        if (isFavorite) R.drawable.player_like else R.drawable.player_dislike,
+                    )
+                }
             }
         }
 

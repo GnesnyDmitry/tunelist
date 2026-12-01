@@ -49,17 +49,16 @@ import dev.gnesny.tunelist.compose.TrackListItem
 import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.player.ui.PlayerActivity
 import dev.gnesny.tunelist.search.presentation.SearchViewModel
-import dev.gnesny.tunelist.search.ui.model.SearchViewState
 import dev.gnesny.tunelist.theme.CustomTheme
 
 @Composable
 fun SearchScreen(viewModel: SearchViewModel) {
-    val state by viewModel.resultFlow.collectAsState(initial = SearchViewState.Default)
+    val state by viewModel.uiState.collectAsState(initial = SearchScreenUiState())
     var query by remember { mutableStateOf("") }
     val context = LocalContext.current
 
     SearchScreenContent(
-        viewModel.searchScreenUiStateMapper.map(state),
+        state,
         query = query,
         onQueryChange = {
             query = it

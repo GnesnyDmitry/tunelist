@@ -9,9 +9,10 @@ import dev.gnesny.tunelist.search.domain.ResponseState.Error
 import dev.gnesny.tunelist.search.domain.ResponseState.NoConnect
 import dev.gnesny.tunelist.search.domain.ResponseState.NoData
 import dev.gnesny.tunelist.search.domain.api.TrackInteractor
+import dev.gnesny.tunelist.search.ui.SearchScreenUiState
 import dev.gnesny.tunelist.search.ui.SearchScreenUiStateMapper
 import dev.gnesny.tunelist.search.ui.model.SearchViewState
-import dev.gnesny.tunelist.util.DELAY1000L
+import dev.gnesny.tunelist.util.SEARCH_DEBOUNCE_MS
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
@@ -30,7 +31,7 @@ import kotlinx.coroutines.launch
 
 class SearchViewModel(
     private val searchInteractor: TrackInteractor,
-    val searchScreenUiStateMapper: SearchScreenUiStateMapper,
+    private val searchScreenUiStateMapper: SearchScreenUiStateMapper,
     private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
@@ -46,7 +47,7 @@ class SearchViewModel(
 
     @OptIn(FlowPreview::class)
     val searchViewStateFlow: Flow<SearchViewState> = queryFlow
-        .debounce(DELAY1000L)
+        .debounce(SEARCH_DEBOUNCE_MS)
         .distinctUntilChanged()
         .map(::mapToSearchViewState)
         .flowOn(ioDispatcher)
@@ -60,6 +61,8 @@ class SearchViewModel(
             started = SharingStarted.WhileSubscribed(5000),
             initialValue = SearchViewState.Default,
         )
+
+    val uiState: Flow<SearchScreenUiState> = resultFlow.map(searchScreenUiStateMapper::map)
 
     private suspend fun mapToSearchViewState(query: String): SearchViewState {
         return if (query.isEmpty()) {

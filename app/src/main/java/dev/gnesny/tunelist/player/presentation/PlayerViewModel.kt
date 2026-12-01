@@ -1,6 +1,5 @@
 package dev.gnesny.tunelist.player.presentation
 
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.gnesny.tunelist.MediaServiceController
@@ -12,7 +11,6 @@ import dev.gnesny.tunelist.player.ui.model.BottomSheetState
 import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
 import dev.gnesny.tunelist.player.ui.model.PlayButtonState
 import dev.gnesny.tunelist.player.ui.model.PlayerViewState
-import dev.gnesny.tunelist.util.SingleLiveEvent
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,10 +26,10 @@ class PlayerViewModel(
 ) : ViewModel() {
 
     private val playerViewState = MutableStateFlow<PlayerViewState>(PlayerViewState.PlayBtn(PlayButtonState.PREPARED))
-    private val btnLikeState = SingleLiveEvent<Boolean>()
+    private val btnLikeState = MutableStateFlow(false)
 
     val playerViewStateFlow: StateFlow<PlayerViewState> = playerViewState.asStateFlow()
-    fun btnLikeLiveData(): LiveData<Boolean> = btnLikeState
+    val isFavorite: StateFlow<Boolean> = btnLikeState
 
     private val bottomSheetState = MutableStateFlow<BottomSheetState>(BottomSheetState.Empty)
     val bottomSheetStateFlow: StateFlow<BottomSheetState> = bottomSheetState.asStateFlow()
@@ -61,7 +59,7 @@ class PlayerViewModel(
         viewModelScope.launch(Dispatchers.IO) {
             playerInteractor.isFavorite(id)
                 .take(1)
-                .collect { btnLikeState.postValue(it) }
+                .collect { btnLikeState.value = it }
         }
     }
 
@@ -98,7 +96,7 @@ class PlayerViewModel(
                 } else {
                     playerInteractor.handleFavoritesTrack(track)
                 }
-                btnLikeState.postValue(!isFavorite)
+                btnLikeState.value = !isFavorite
             }
         }
     }

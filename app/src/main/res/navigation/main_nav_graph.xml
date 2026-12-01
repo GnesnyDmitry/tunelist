@@ -19,7 +19,7 @@
 
     <fragment
         android:id="@+id/settingFragment"
-        android:name="dev.gnesny.tunelist.settings.ui.SettingFragment"
+        android:name="dev.gnesny.tunelist.settings.ui.SettingsFragment"
         android:label="fragment_setting"
         tools:layout="@layout/fragment_setting" />
 

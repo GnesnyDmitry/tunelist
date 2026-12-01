@@ -14,7 +14,7 @@ import dev.gnesny.tunelist.player.domain.api.PlayerInteractor
 import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
 import dev.gnesny.tunelist.player.ui.model.PlayButtonState
 import dev.gnesny.tunelist.player.ui.model.PlayerViewState
-import dev.gnesny.tunelist.util.DELAY300L
+import dev.gnesny.tunelist.util.PLAYBACK_TIMER_TICK_MS
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -97,7 +97,7 @@ class MediaService : Service(), MediaServiceController, KoinComponent {
         timerJob = coroutineScope.launch {
             while (interactor.getState() == MediaPlayerState.PLAYING) {
                 playerState.value = PlayerViewState.TrackTime(interactor.getTime())
-                delay(DELAY300L)
+                delay(PLAYBACK_TIMER_TICK_MS)
             }
         }
     }

@@ -31,11 +31,11 @@ import dev.gnesny.tunelist.settings.presentation.SettingsViewModel
 import dev.gnesny.tunelist.theme.CustomTheme
 
 @Composable
-fun SettingScreen(viewModel: SettingsViewModel) {
+fun SettingsScreen(viewModel: SettingsViewModel) {
     val state by viewModel.themeStateFlow.collectAsState()
     val context = LocalContext.current
 
-    SettingScreenContent(
+    SettingsScreenContent(
         stateTheme = state,
         onThemeToggle = { viewModel.changeTheme(it) },
         context = context,
@@ -43,7 +43,7 @@ fun SettingScreen(viewModel: SettingsViewModel) {
 }
 
 @Composable
-fun SettingScreenContent(stateTheme: Boolean, onThemeToggle: (Boolean) -> Unit, context: Context) {
+fun SettingsScreenContent(stateTheme: Boolean, onThemeToggle: (Boolean) -> Unit, context: Context) {
     Column(
         modifier = Modifier.fillMaxSize()
             .background(CustomTheme.colors.background),
@@ -82,15 +82,15 @@ fun SettingScreenContent(stateTheme: Boolean, onThemeToggle: (Boolean) -> Unit, 
             )
         }
 
-        SettingItem(
+        SettingsItem(
             title = stringResource(R.string.share_app),
             icon = R.drawable.ic_share,
             onClick = { shareApp(context) },
         )
-        SettingItem(title = stringResource(R.string.support_message), icon = R.drawable.ic_support, onClick = {
+        SettingsItem(title = stringResource(R.string.support_message), icon = R.drawable.ic_support, onClick = {
             contactSupport(context)
         })
-        SettingItem(
+        SettingsItem(
             title = stringResource(R.string.therms_use),
             icon = R.drawable.ic_go_to,
             onClick = { thermsUse(context) },
@@ -126,7 +126,7 @@ private fun thermsUse(context: Context) {
 }
 
 @Composable
-private fun SettingItem(title: String, icon: Int, onClick: () -> Unit) {
+private fun SettingsItem(title: String, icon: Int, onClick: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
