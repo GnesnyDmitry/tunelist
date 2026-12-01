@@ -3,6 +3,8 @@ plugins {
     alias(libs.plugins.jetbrains.kotlin.android)
     alias(libs.plugins.kotlin.parcelize)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.ktlint)
+    alias(libs.plugins.detekt)
 }
 
 android {
@@ -26,7 +28,7 @@ android {
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
+                "proguard-rules.pro",
             )
         }
     }
@@ -48,27 +50,37 @@ android {
     }
 }
 
+detekt {
+    config.setFrom(rootProject.file("config/detekt.yml"))
+    buildUponDefaultConfig = true
+    baseline = file("detekt-baseline.xml")
+}
+
+ktlint {
+    android.set(true)
+}
+
 dependencies {
 
-    //Glide
+    // Glide
     implementation(libs.glide)
-    //Retrofit
+    // Retrofit
     implementation(libs.retrofit)
     implementation(libs.converterGson)
     implementation(libs.gson)
-    //Koin
+    // Koin
     implementation(libs.koin)
     implementation(libs.koin.compose)
-    //Fragments
+    // Fragments
     implementation(libs.fragments)
-    //ViewPager2
+    // ViewPager2
     implementation(libs.viewpager2)
-    //Coroutines
+    // Coroutines
     implementation(libs.coroutines.android)
-    //Room
+    // Room
     implementation(libs.bundles.room)
     ksp(libs.room.compiler)
-    //Compose
+    // Compose
     implementation(libs.compose)
     implementation(libs.activity.compose)
     implementation(libs.coil.compose)
@@ -84,7 +96,8 @@ dependencies {
     implementation(libs.androidx.navigation.fragment.ktx)
     implementation(libs.androidx.navigation.ui.ktx)
     testImplementation(libs.junit)
+    testImplementation(libs.coroutines.test)
+    testImplementation(libs.mockk)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-
 }
