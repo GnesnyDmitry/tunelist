@@ -3,29 +3,26 @@
     <string name="search">Search</string>
     <string name="media">Library</string>
     <string name="settings">Settings</string>
-    <string name="theme_night">Dark theme</string>
+    <string name="theme_night">Dark</string>
     <string name="share_app">Share the app</string>
     <string name="share">Share</string>
     <string name="support_message">Contact support</string>
     <string name="therms_use">Terms of use</string>
-    <string name="share_app_text">Hi! Try Tunelist: https://github.com/GnesnyDmitry/Playlist</string>
+    <string name="share_app_text">Hi! Try Tunelist: https://github.com/GnesnyDmitry/tunelist</string>
     <string name="support_email">gnesnydmitry@gmail.com</string>
     <string name="support_subject">Message to the Tunelist developer</string>
     <string name="support_body">Thanks for the great app!</string>
     <string name="no_email_client">No email client installed</string>
-    <string name="url">https://github.com/GnesnyDmitry/Playlist</string>
-    <string name="text_for_placeholder_no_connection">Connection problem\n\nLoading failed. Check\nyour internet connection</string>
+    <string name="url">https://github.com/GnesnyDmitry/tunelist</string>
     <string name="text_for_placeholder_nothing_found">Nothing found</string>
     <string name="text_for_btn_update">Refresh</string>
     <string name="history_search">You searched for</string>
     <string name="clear_history">Clear history</string>
-    <string name="timer" translatable="false">00:00</string>
     <string name="duration">Duration</string>
     <string name="album">Album</string>
     <string name="year">Year</string>
     <string name="genre">Genre</string>
     <string name="country">Country</string>
-    <string name="duration_track" translatable="false">03:00</string>
     <string name="favorites_tracks">Favorite tracks</string>
     <string name="playlists">Playlists</string>
     <string name="empty_library">Your library is empty</string>
@@ -36,10 +33,7 @@
     <string name="create">Create</string>
     <string name="playlist_created">Playlist %s created</string>
     <string name="add_to_playlist">Add to playlist</string>
-    <string name="change_information">Edit details</string>
     <string name="delete_playlist">Delete playlist</string>
-    <string name="open">Open</string>
-    <string name="placeholder">placeholder</string>
     <string name="placeholder_connection_problem">Network problem</string>
     <string name="save">Save</string>
     <string name="edit">Edit</string>
@@ -53,7 +47,28 @@
     <string name="snack_nothing_to_share">This playlist has no tracks to share</string>
     <string name="snack_track_already_added">Track is already in playlist %s</string>
     <string name="snack_track_added">Added to playlist %s</string>
-    <string name="error_unknown_item">Unknown item</string>
+
+    <string name="search_hint">Artists, songs, albums</string>
+    <string name="clear_query">Clear</string>
+    <string name="search_idle_title">Find your next favorite</string>
+    <string name="search_idle_subtitle">Search the iTunes catalog and play 30-second previews</string>
+    <string name="placeholder_nothing_found_hint">Try another spelling or a different artist</string>
+    <string name="placeholder_connection_hint">Check your internet connection and try again</string>
+    <string name="empty_library_hint">Tap the heart in the player to keep a track here</string>
+    <string name="playlist_empty_hint">Add tracks from the player with the + button</string>
+    <string name="back">Back</string>
+    <string name="more">More options</string>
+    <string name="add_cover">Add cover</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_light">Light</string>
+    <string name="about">About</string>
+    <string name="settings_footer">Tunelist · Kotlin and Jetpack Compose</string>
+    <string name="now_playing">Now playing</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="add_to_favorites">Add to favorites</string>
+    <string name="remove_from_favorites">Remove from favorites</string>
+    <string name="about_track">About this track</string>
 
     <plurals name="track_count">
         <item quantity="one">%d track</item>

@@ -20,5 +20,5 @@ interface TrackDao {
     fun getFavoriteTracks(): Flow<List<TrackEntity>>
 
     @Query("SELECT EXISTS(SELECT 1 FROM favorite_tracks WHERE trackId = :id LIMIT 1);")
-    suspend fun isFavorite(id: Int): Boolean
+    suspend fun isFavorite(id: Long): Boolean
 }

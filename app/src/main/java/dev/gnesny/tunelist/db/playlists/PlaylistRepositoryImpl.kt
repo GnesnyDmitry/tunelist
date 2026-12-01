@@ -19,7 +19,7 @@ class PlaylistRepositoryImpl(
     override fun getSavedPlaylists(): Flow<List<Playlist>> {
         return dataBase.playlistDao()
             .getPlaylists()
-            .map { playlist -> playlist.map { playlistConverter.playlistEntityToDomain(it) } }
+            .map { playlists -> playlists.map { toDomain(it) } }
     }
 
     override suspend fun updatePlaylistTracksCount(playlistId: Long) {
@@ -28,8 +28,12 @@ class PlaylistRepositoryImpl(
     }
 
     override suspend fun getPlaylist(id: Long): Playlist {
-        val playlist = dataBase.playlistDao().getPlaylist(id)
-        return playlistConverter.playlistEntityToDomain(playlist)
+        return toDomain(dataBase.playlistDao().getPlaylist(id))
+    }
+
+    private suspend fun toDomain(entity: PlaylistEntity): Playlist {
+        val artworkUrls = dataBase.playlistDao().getArtworkUrls(entity.id, COVER_MOSAIC_SIZE)
+        return playlistConverter.playlistEntityToDomain(entity, artworkUrls)
     }
 
     override suspend fun removePlaylist(playlistId: Long) {
@@ -46,7 +50,7 @@ class PlaylistRepositoryImpl(
         updatePlaylistTracksCount(playlistId)
     }
 
-    override suspend fun removeTrack(playlistId: Long, trackId: Int) {
+    override suspend fun removeTrack(playlistId: Long, trackId: Long) {
         dataBase.playlistDao().removeTrack(playlistId, trackId.toString())
         updatePlaylistTracksCount(playlistId)
     }
@@ -58,5 +62,9 @@ class PlaylistRepositoryImpl(
 
     override suspend fun isTrackAlreadyInPlaylist(playlistId: Long, trackId: String): Boolean {
         return dataBase.playlistDao().isTrackInPlaylist(playlistId, trackId) > 0
+    }
+
+    private companion object {
+        const val COVER_MOSAIC_SIZE = 4
     }
 }

@@ -3,33 +3,18 @@ package dev.gnesny.tunelist.media.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.gnesny.tunelist.media.domain.interactor.FavoriteTracksInteractor
-import dev.gnesny.tunelist.media.ui.FavoriteTracksUiStateMapper
-import dev.gnesny.tunelist.media.ui.model.FavoriteFragState
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 
-class FavoriteTracksViewModel(
-    private val interactor: FavoriteTracksInteractor,
-    val favoriteTracksUiStateMapper: FavoriteTracksUiStateMapper,
-) : ViewModel() {
+class FavoriteTracksViewModel(interactor: FavoriteTracksInteractor) : ViewModel() {
 
-    private val uiState = MutableStateFlow<FavoriteFragState>(FavoriteFragState.Empty)
-    val uiStateFlow: StateFlow<FavoriteFragState> = uiState
+    val uiStateFlow: StateFlow<FavoriteTracksState> = interactor.trackFlow
+        .map { tracks -> if (tracks.isEmpty()) FavoriteTracksState.Empty else FavoriteTracksState.Content(tracks) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), FavoriteTracksState.Loading)
 
-    init {
-        observeTracks()
-    }
-
-    private fun observeTracks() {
-        viewModelScope.launch {
-            interactor.trackFlow.collect { trackList ->
-                if (trackList.isEmpty()) {
-                    uiState.value = FavoriteFragState.Empty
-                } else {
-                    uiState.value = FavoriteFragState.Success(list = trackList)
-                }
-            }
-        }
+    private companion object {
+        const val STOP_TIMEOUT_MS = 5_000L
     }
 }

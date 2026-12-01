@@ -5,76 +5,49 @@ import androidx.lifecycle.viewModelScope
 import dev.gnesny.tunelist.domain.interactor.PlaylistDbInteractor
 import dev.gnesny.tunelist.domain.models.Playlist
 import dev.gnesny.tunelist.domain.models.Track
-import dev.gnesny.tunelist.playlist.ui.PlaylistState
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+sealed interface PlaylistUiState {
+    data object Loading : PlaylistUiState
+    data class Content(val playlist: Playlist, val tracks: List<Track>) : PlaylistUiState {
+        val totalTimeMillis: Int = tracks.sumOf { it.trackTimeMillis }
+    }
+}
+
 class PlaylistViewModel(
     private val playlistId: Long,
     private val playlistDbInteractor: PlaylistDbInteractor,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
-    private val uiState = MutableStateFlow<PlaylistState>(PlaylistState.Default)
-    val uiStateflow: StateFlow<PlaylistState> = uiState.asStateFlow()
+    private val uiState = MutableStateFlow<PlaylistUiState>(PlaylistUiState.Loading)
+    val uiStateFlow: StateFlow<PlaylistUiState> = uiState.asStateFlow()
 
-    private var playlist: Playlist? = null
-    private var tracksPlaylist: List<Track>? = null
-
-    init {
-        getPlaylist()
-    }
-
-    fun getTimeAllTracks(tracks: List<Track>): Int {
-        return tracks.sumOf { it.trackTimeMillis }
-    }
-
-    fun getPlaylist() {
-        viewModelScope.launch(Dispatchers.IO) {
-            playlist = playlistDbInteractor.getPlaylist(playlistId)
-            tracksPlaylist = playlistDbInteractor.getTracks(playlistId)
-            val totalTime = getTimeAllTracks(tracksPlaylist!!)
-            if (playlist!!.trackCount == 0) {
-                uiState.emit(PlaylistState.EmptyBottomSheet(playlist!!))
-            } else {
-                uiState.emit(PlaylistState.SuccessBottomSheet(playlist!!, tracksPlaylist!!, totalTime))
-            }
-        }
-    }
-
-    fun onClickDots() {
-        viewModelScope.launch(Dispatchers.IO) {
-            uiState.emit(PlaylistState.Default)
+    /** Reloads on every return to the screen, so edits made in the editor show up immediately. */
+    fun loadPlaylist() {
+        viewModelScope.launch(ioDispatcher) {
             val playlist = playlistDbInteractor.getPlaylist(playlistId)
-            uiState.emit(PlaylistState.Dots(playlist))
-        }
-    }
-
-    fun onClickShare() {
-        viewModelScope.launch(Dispatchers.IO) {
-            uiState.emit(PlaylistState.Default)
-            playlist = playlistDbInteractor.getPlaylist(playlistId)
-            tracksPlaylist = playlistDbInteractor.getTracks(playlistId)
-            if (playlist!!.trackCount == 0) {
-                uiState.emit(PlaylistState.EmptyShare)
-            } else {
-                uiState.emit(PlaylistState.Share(playlist!!, tracksPlaylist!!))
-            }
+            // Newest additions first.
+            val tracks = playlistDbInteractor.getTracks(playlistId).asReversed()
+            uiState.value = PlaylistUiState.Content(playlist, tracks)
         }
     }
 
     fun deletePlaylist() {
-        viewModelScope.launch(Dispatchers.IO) {
+        viewModelScope.launch(ioDispatcher) {
             playlistDbInteractor.removePlaylist(playlistId)
         }
     }
 
-    fun deleteTrack(trackId: Int) {
-        viewModelScope.launch(Dispatchers.IO) {
+    fun deleteTrack(trackId: Long) {
+        viewModelScope.launch(ioDispatcher) {
             playlistDbInteractor.removeTrack(playlistId, trackId)
-            getPlaylist()
+            loadPlaylist()
         }
     }
 }

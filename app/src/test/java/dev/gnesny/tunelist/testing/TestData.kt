@@ -3,7 +3,7 @@ package dev.gnesny.tunelist.testing
 import dev.gnesny.tunelist.domain.models.Track
 
 fun track(id: Int, name: String = "Track $id") = Track(
-    trackId = id,
+    trackId = id.toLong(),
     trackName = name,
     artistName = "Artist",
     trackTimeMillis = 180_000,

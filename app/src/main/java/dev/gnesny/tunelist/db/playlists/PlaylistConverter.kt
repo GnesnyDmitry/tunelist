@@ -1,7 +1,6 @@
 package dev.gnesny.tunelist.db.playlists
 
 import androidx.room.TypeConverter
-import com.google.gson.reflect.TypeToken
 import dev.gnesny.tunelist.db.playlisttracks.TrackForPlaylistEntity
 import dev.gnesny.tunelist.db.playlisttracks.TracksPlaylistCrossRef
 import dev.gnesny.tunelist.domain.models.Playlist
@@ -19,14 +18,15 @@ class PlaylistConverter {
             date = System.currentTimeMillis(),
         )
     }
-    fun playlistEntityToDomain(playlistEntity: PlaylistEntity): Playlist {
-        val type = object : TypeToken<List<Track>>() {}.type
+
+    fun playlistEntityToDomain(playlistEntity: PlaylistEntity, artworkUrls: List<String>): Playlist {
         return Playlist(
             id = playlistEntity.id,
             uri = playlistEntity.uri,
             name = playlistEntity.name,
             description = playlistEntity.description,
             trackCount = playlistEntity.trackCount,
+            artworkUrls = artworkUrls,
         )
     }
 
@@ -48,7 +48,7 @@ class PlaylistConverter {
 
     fun trackToDomain(trackForPlaylistEntity: TrackForPlaylistEntity): Track {
         return Track(
-            trackId = trackForPlaylistEntity.id.toInt(),
+            trackId = trackForPlaylistEntity.id.toLong(),
             trackName = trackForPlaylistEntity.trackName,
             artistName = trackForPlaylistEntity.artistName,
             trackTimeMillis = trackForPlaylistEntity.trackTimeMillis,
@@ -66,7 +66,7 @@ class PlaylistConverter {
         return entities.map { trackToDomain(it) }
     }
 
-    fun addRelationForTrack(trackId: Int, playlistId: Long): TracksPlaylistCrossRef {
+    fun addRelationForTrack(trackId: Long, playlistId: Long): TracksPlaylistCrossRef {
         return TracksPlaylistCrossRef(
             playlistId = playlistId,
             trackId = trackId.toString(),
@@ -75,11 +75,11 @@ class PlaylistConverter {
 
     @TypeConverter
     fun fromTrackIdsList(trackIds: List<String>): String {
-        return trackIds.joinToString(",") //  список в строку
+        return trackIds.joinToString(",")
     }
 
     @TypeConverter
     fun toTrackIdsList(trackIdsString: String): List<String> {
-        return trackIdsString.split(",") //  строку обратно в список
+        return trackIdsString.split(",")
     }
 }

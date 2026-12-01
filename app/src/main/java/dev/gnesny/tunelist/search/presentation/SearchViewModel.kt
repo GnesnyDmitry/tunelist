@@ -15,18 +15,21 @@ import dev.gnesny.tunelist.search.ui.model.SearchViewState
 import dev.gnesny.tunelist.util.SEARCH_DEBOUNCE_MS
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.launch
 
 class SearchViewModel(
@@ -45,14 +48,19 @@ class SearchViewModel(
 
     private val searchViewState = MutableStateFlow<SearchViewState>(SearchViewState.Default)
 
-    @OptIn(FlowPreview::class)
+    private var lastQuery = ""
+
+    @OptIn(FlowPreview::class, ExperimentalCoroutinesApi::class)
     val searchViewStateFlow: Flow<SearchViewState> = queryFlow
         .debounce(SEARCH_DEBOUNCE_MS)
         .distinctUntilChanged()
-        .map(::mapToSearchViewState)
+        .transformLatest { query ->
+            if (query.isNotEmpty()) emit(SearchViewState.Loading)
+            emit(mapToSearchViewState(query))
+        }
         .flowOn(ioDispatcher)
 
-    val resultFlow: Flow<SearchViewState> = merge(
+    val resultFlow: StateFlow<SearchViewState> = merge(
         searchViewState,
         searchViewStateFlow,
     )
@@ -99,7 +107,16 @@ class SearchViewModel(
     }
 
     fun onTextChange(text: String) {
+        lastQuery = text
         queryFlow.tryEmit(text)
+    }
+
+    fun onClickedRetry() {
+        if (lastQuery.isEmpty()) return
+        viewModelScope.launch(ioDispatcher) {
+            searchViewState.emit(SearchViewState.Loading)
+            searchViewState.emit(getViewState(searchInteractor.searchTracks(lastQuery)))
+        }
     }
 
     fun showHistoryContent() {
@@ -111,8 +128,11 @@ class SearchViewModel(
         )
     }
 
+    /** Leaving the field hides the history, but keeps search results on screen. */
     fun hideHistory() {
-        searchViewState.tryEmit(SearchViewState.Default)
+        if (resultFlow.value is SearchViewState.HistoryContent) {
+            searchViewState.tryEmit(SearchViewState.Default)
+        }
     }
 
     companion object {

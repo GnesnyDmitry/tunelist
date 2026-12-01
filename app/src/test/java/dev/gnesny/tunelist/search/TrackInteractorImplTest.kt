@@ -30,7 +30,7 @@ class TrackInteractorImplTest {
 
         val result = interactor.saveTrackToLocalStorage("key", history, track(3))
 
-        assertEquals(listOf(3, 1, 2), result.map { it.trackId })
+        assertEquals(listOf(3L, 1L, 2L), result.map { it.trackId })
         verify { repository.saveTrackToLocalStorage("key", result) }
     }
 

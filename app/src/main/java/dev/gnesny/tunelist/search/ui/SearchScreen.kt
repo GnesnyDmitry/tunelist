@@ -1,64 +1,76 @@
 package dev.gnesny.tunelist.search.ui
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Box
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.material.Button
-import androidx.compose.material.ButtonDefaults
-import androidx.compose.material.ExperimentalMaterialApi
-import androidx.compose.material.Icon
-import androidx.compose.material.Scaffold
-import androidx.compose.material.Text
-import androidx.compose.material.TextFieldDefaults
-import androidx.compose.material.TopAppBar
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.History
+import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.SearchOff
+import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.gnesny.tunelist.R
-import dev.gnesny.tunelist.compose.Placeholder
-import dev.gnesny.tunelist.compose.TrackListItem
 import dev.gnesny.tunelist.domain.models.Track
-import dev.gnesny.tunelist.player.ui.PlayerActivity
 import dev.gnesny.tunelist.search.presentation.SearchViewModel
-import dev.gnesny.tunelist.theme.CustomTheme
+import dev.gnesny.tunelist.theme.TunelistTheme
+import dev.gnesny.tunelist.ui.components.EmptyState
+import dev.gnesny.tunelist.ui.components.ScreenTitle
+import dev.gnesny.tunelist.ui.components.TrackRow
+import dev.gnesny.tunelist.ui.components.TrackRowPlaceholder
+import org.koin.androidx.compose.koinViewModel
+
+private const val SHIMMER_ROWS = 8
 
 @Composable
-fun SearchScreen(viewModel: SearchViewModel) {
-    val state by viewModel.uiState.collectAsState(initial = SearchScreenUiState())
-    var query by remember { mutableStateOf("") }
-    val context = LocalContext.current
+fun SearchScreen(onOpenTrack: (Track) -> Unit, viewModel: SearchViewModel = koinViewModel()) {
+    val state by viewModel.uiState.collectAsStateWithLifecycle(initialValue = SearchScreenUiState(isIdle = true))
+    var query by rememberSaveable { mutableStateOf("") }
 
     SearchScreenContent(
-        state,
+        state = state,
         query = query,
         onQueryChange = {
             query = it
@@ -66,15 +78,16 @@ fun SearchScreen(viewModel: SearchViewModel) {
         },
         onClickTrack = {
             viewModel.onClickedTrack(it)
-            PlayerActivity.start(context, it)
+            onOpenTrack(it)
         },
-        onClickHistoryClear = { viewModel.onClickedBtnClearHistory() },
-        onFocusTextField = { viewModel.showHistoryContent() },
-        onUnFocusTextField = { viewModel.hideHistory() },
+        onClickHistoryClear = viewModel::onClickedBtnClearHistory,
+        onClickRetry = viewModel::onClickedRetry,
+        onFocusChange = { focused ->
+            if (focused && query.isEmpty()) viewModel.showHistoryContent() else if (!focused) viewModel.hideHistory()
+        },
     )
 }
 
-@OptIn(ExperimentalMaterialApi::class)
 @Composable
 fun SearchScreenContent(
     state: SearchScreenUiState,
@@ -82,139 +95,166 @@ fun SearchScreenContent(
     onQueryChange: (String) -> Unit,
     onClickTrack: (Track) -> Unit,
     onClickHistoryClear: () -> Unit,
-    onFocusTextField: () -> Unit,
-    onUnFocusTextField: () -> Unit,
+    onClickRetry: () -> Unit,
+    onFocusChange: (Boolean) -> Unit,
 ) {
-    var isFocused by remember { mutableStateOf(false) }
-    val focusRequester = remember { FocusRequester() }
-
-    Scaffold(
-        modifier = Modifier.background(CustomTheme.colors.background),
-        topBar = {
-            TopAppBar(
-                backgroundColor = CustomTheme.colors.background,
-                contentColor = CustomTheme.colors.text,
-                elevation = 0.dp,
-                title = {
-                    Text(
-                        style = CustomTheme.typography.medium,
-                        text = stringResource(R.string.search),
-                    )
-                },
-            )
-        },
-    ) { paddingValues ->
-
-        Column(
+    Column(modifier = Modifier.fillMaxSize()) {
+        ScreenTitle(stringResource(R.string.search))
+        SearchField(query = query, onQueryChange = onQueryChange, onFocusChange = onFocusChange)
+        AnimatedContent(
+            targetState = state,
+            contentKey = { it.contentKind() },
+            transitionSpec = { fadeIn() togetherWith fadeOut() },
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
-                .background(CustomTheme.colors.background),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(44.dp)
-                    .padding(horizontal = 16.dp)
-                    .padding(top = 8.dp)
-                    .clip(shape = RoundedCornerShape(15.dp))
-                    .background(CustomTheme.colors.textField),
-            ) {
-                BasicTextField(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .focusRequester(focusRequester)
-                        .onFocusChanged { focusState ->
-                            isFocused = focusState.isFocused
-                            if (focusState.isFocused && query.isEmpty()) {
-                                onFocusTextField()
-                            } else {
-                                onUnFocusTextField()
-                            }
-                        },
-                    value = query,
-                    onValueChange = onQueryChange,
-                    singleLine = true,
-                    maxLines = 1,
-                    decorationBox = { innerTextField ->
-                        TextFieldDefaults.TextFieldDecorationBox(
-                            value = query,
-                            visualTransformation = VisualTransformation.None,
-                            innerTextField = innerTextField,
-                            placeholder = { Text(stringResource(R.string.search)) },
-                            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-                            trailingIcon = {
-                                if (query.isNotEmpty()) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_clear_text),
-                                        contentDescription = null,
-                                        modifier = Modifier
-                                            .clickable { onQueryChange("") },
-                                    )
-                                }
-                            },
-                            singleLine = true,
-                            enabled = true,
-                            isError = false,
-                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
-                            interactionSource = remember { MutableInteractionSource() },
-                            colors = TextFieldDefaults.textFieldColors(
-                                backgroundColor = Color.Transparent,
-                            ),
-                        )
-                    },
+                .imePadding(),
+            label = "searchContent",
+        ) { target ->
+            when (target.contentKind()) {
+                SearchContentKind.LOADING -> Column(Modifier.padding(top = 12.dp)) {
+                    repeat(SHIMMER_ROWS) { TrackRowPlaceholder() }
+                }
+                SearchContentKind.PLACEHOLDER -> SearchPlaceholderContent(target.placeholder, onClickRetry)
+                SearchContentKind.IDLE -> EmptyState(
+                    icon = Icons.Rounded.GraphicEq,
+                    title = stringResource(R.string.search_idle_title),
+                    subtitle = stringResource(R.string.search_idle_subtitle),
+                    modifier = Modifier.padding(top = 48.dp),
                 )
-            }
-
-            HistoryHeader(state.isHistoryHeaderVisible)
-
-            Placeholder(state.isPlaceholderVisible, state.placeholder, state.placeholderText)
-
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .imePadding(),
-            ) {
-                LazyColumn(
-                    modifier = Modifier
-                        .fillMaxSize(),
-                ) {
-                    items(state.tracks) { track ->
-                        TrackListItem(track, onClickTrack)
-                    }
-                }
-                if (state.isHistoryButtonClearVisible) {
-                    Button(
-                        onClick = { onClickHistoryClear() },
-                        modifier = Modifier
-                            .padding(16.dp)
-                            .align(Alignment.Center),
-                        shape = RoundedCornerShape(22.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            backgroundColor = CustomTheme.colors.secondBackground,
-                            contentColor = CustomTheme.colors.secondText,
-                        ),
-                    ) {
-                        Text(
-                            style = CustomTheme.typography.secondSmall,
-                            text = stringResource(R.string.clear_history),
-                        )
-                    }
-                }
+                SearchContentKind.TRACKS -> TrackList(target, onClickTrack, onClickHistoryClear)
             }
         }
     }
 }
 
+private enum class SearchContentKind { IDLE, LOADING, PLACEHOLDER, TRACKS }
+
+private fun SearchScreenUiState.contentKind() = when {
+    isLoading -> SearchContentKind.LOADING
+    placeholder != null -> SearchContentKind.PLACEHOLDER
+    tracks.isNotEmpty() -> SearchContentKind.TRACKS
+    else -> SearchContentKind.IDLE
+}
+
 @Composable
-fun HistoryHeader(isVisible: Boolean) {
-    if (isVisible) {
-        Text(
-            style = CustomTheme.typography.medium,
-            color = CustomTheme.colors.text,
-            modifier = Modifier.padding(vertical = 20.dp),
-            text = stringResource(R.string.history_search),
-        )
+private fun SearchField(query: String, onQueryChange: (String) -> Unit, onFocusChange: (Boolean) -> Unit) {
+    val focusManager = LocalFocusManager.current
+    TextField(
+        value = query,
+        onValueChange = onQueryChange,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp)
+            .onFocusChanged { onFocusChange(it.isFocused) },
+        placeholder = { Text(stringResource(R.string.search_hint)) },
+        leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+        trailingIcon = {
+            AnimatedVisibility(
+                visible = query.isNotEmpty(),
+                enter = scaleIn() + fadeIn(),
+                exit = scaleOut() + fadeOut(),
+            ) {
+                IconButton(onClick = { onQueryChange("") }) {
+                    Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.clear_query))
+                }
+            }
+        },
+        singleLine = true,
+        shape = CircleShape,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+        colors = TextFieldDefaults.colors(
+            focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            focusedIndicatorColor = Color.Transparent,
+            unfocusedIndicatorColor = Color.Transparent,
+            focusedLeadingIconColor = MaterialTheme.colorScheme.primary,
+        ),
+    )
+}
+
+@Composable
+private fun SearchPlaceholderContent(placeholder: SearchPlaceholder?, onClickRetry: () -> Unit) {
+    val isOffline = placeholder == SearchPlaceholder.NO_CONNECTION
+    EmptyState(
+        icon = if (isOffline) Icons.Rounded.CloudOff else Icons.Rounded.SearchOff,
+        title = stringResource(placeholder?.title ?: R.string.text_for_placeholder_nothing_found),
+        subtitle = placeholder?.let { stringResource(it.subtitle) },
+        modifier = Modifier.padding(top = 48.dp),
+        action = if (isOffline) {
+            { FilledTonalButton(onClick = onClickRetry) { Text(stringResource(R.string.text_for_btn_update)) } }
+        } else {
+            null
+        },
+    )
+}
+
+@Composable
+private fun TrackList(state: SearchScreenUiState, onClickTrack: (Track) -> Unit, onClickHistoryClear: () -> Unit) {
+    LazyColumn(modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(top = 12.dp, bottom = 16.dp)) {
+        if (state.isHistory) {
+            item(key = "history_header") {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = 20.dp, end = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(
+                        Icons.Rounded.History,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(18.dp),
+                    )
+                    Text(
+                        text = stringResource(R.string.history_search).uppercase(),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(onClick = onClickHistoryClear) { Text(stringResource(R.string.clear_history)) }
+                }
+            }
+        }
+        items(state.tracks, key = { it.trackId }) { track ->
+            TrackRow(track = track, onClick = onClickTrack, modifier = Modifier.animateItem())
+        }
+    }
+}
+
+@Preview(name = "Search: idle")
+@Composable
+private fun SearchIdlePreview() {
+    TunelistTheme {
+        Surface {
+            SearchScreenContent(
+                state = SearchScreenUiState(isIdle = true),
+                query = "",
+                onQueryChange = {},
+                onClickTrack = {},
+                onClickHistoryClear = {},
+                onClickRetry = {},
+                onFocusChange = {},
+            )
+        }
+    }
+}
+
+@Preview(name = "Search: offline")
+@Composable
+private fun SearchOfflinePreview() {
+    TunelistTheme(darkTheme = true) {
+        Surface {
+            SearchScreenContent(
+                state = SearchScreenUiState(placeholder = SearchPlaceholder.NO_CONNECTION),
+                query = "bonobo",
+                onQueryChange = {},
+                onClickTrack = {},
+                onClickHistoryClear = {},
+                onClickRetry = {},
+                onFocusChange = {},
+            )
+        }
     }
 }

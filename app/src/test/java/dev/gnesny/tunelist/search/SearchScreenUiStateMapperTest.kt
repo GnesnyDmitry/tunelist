@@ -1,11 +1,12 @@
 package dev.gnesny.tunelist.search
 
-import dev.gnesny.tunelist.R
+import dev.gnesny.tunelist.search.ui.SearchPlaceholder
 import dev.gnesny.tunelist.search.ui.SearchScreenUiStateMapper
 import dev.gnesny.tunelist.search.ui.model.SearchViewState
 import dev.gnesny.tunelist.testing.track
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -17,7 +18,8 @@ class SearchScreenUiStateMapperTest {
     fun `default state shows nothing`() {
         val state = mapper.map(SearchViewState.Default)
 
-        assertFalse(state.isPlaceholderVisible)
+        assertTrue(state.isIdle)
+        assertNull(state.placeholder)
         assertTrue(state.tracks.isEmpty())
     }
 
@@ -25,16 +27,14 @@ class SearchScreenUiStateMapperTest {
     fun `error state shows the connection placeholder`() {
         val state = mapper.map(SearchViewState.Error)
 
-        assertTrue(state.isPlaceholderVisible)
-        assertEquals(R.string.placeholder_connection_problem, state.placeholderText)
+        assertEquals(SearchPlaceholder.NO_CONNECTION, state.placeholder)
     }
 
     @Test
     fun `empty result shows the nothing found placeholder`() {
         val state = mapper.map(SearchViewState.NoData(emptyList()))
 
-        assertTrue(state.isPlaceholderVisible)
-        assertEquals(R.string.text_for_placeholder_nothing_found, state.placeholderText)
+        assertEquals(SearchPlaceholder.NOTHING_FOUND, state.placeholder)
     }
 
     @Test
@@ -43,9 +43,21 @@ class SearchScreenUiStateMapperTest {
 
         val state = mapper.map(SearchViewState.HistoryContent(tracks))
 
-        assertTrue(state.isHistoryHeaderVisible)
-        assertTrue(state.isHistoryButtonClearVisible)
+        assertTrue(state.isHistory)
         assertEquals(tracks, state.tracks)
+    }
+
+    @Test
+    fun `empty history falls back to the idle prompt`() {
+        val state = mapper.map(SearchViewState.HistoryContent(emptyList()))
+
+        assertTrue(state.isIdle)
+        assertFalse(state.isHistory)
+    }
+
+    @Test
+    fun `loading shows the shimmer`() {
+        assertTrue(mapper.map(SearchViewState.Loading).isLoading)
     }
 
     @Test
@@ -54,7 +66,7 @@ class SearchScreenUiStateMapperTest {
 
         val state = mapper.map(SearchViewState.SearchContent(tracks))
 
-        assertFalse(state.isHistoryHeaderVisible)
+        assertFalse(state.isHistory)
         assertEquals(tracks, state.tracks)
     }
 }

@@ -1,12 +1,10 @@
 package dev.gnesny.tunelist
 
 import android.app.Application
-import com.google.gson.Gson
-import dev.gnesny.tunelist.di.createPlaylistModule
 import dev.gnesny.tunelist.di.dataBaseModule
-import dev.gnesny.tunelist.di.editPlaylistModule
 import dev.gnesny.tunelist.di.mediaModule
 import dev.gnesny.tunelist.di.playerModule
+import dev.gnesny.tunelist.di.playlistEditorModule
 import dev.gnesny.tunelist.di.playlistModule
 import dev.gnesny.tunelist.di.searchModule
 import dev.gnesny.tunelist.di.settingModule
@@ -17,7 +15,6 @@ import org.koin.core.context.startKoin
 
 class App : Application() {
 
-    internal val gson = Gson()
     internal lateinit var themeSwitcher: ThemeSwitcherImpl
 
     override fun onCreate() {
@@ -31,18 +28,11 @@ class App : Application() {
                 settingModule,
                 mediaModule,
                 dataBaseModule,
-                createPlaylistModule,
                 playlistModule,
-                editPlaylistModule,
+                playlistEditorModule,
             )
         }
 
-        instance = this
-
         themeSwitcher = ThemeSwitcherImpl(getSharedPreferences("app_preference", MODE_PRIVATE))
-    }
-
-    companion object {
-        lateinit var instance: App
     }
 }

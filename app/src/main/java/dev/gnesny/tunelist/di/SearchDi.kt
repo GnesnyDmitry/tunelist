@@ -2,7 +2,6 @@ package dev.gnesny.tunelist.di
 
 import android.content.Context
 import com.google.gson.Gson
-import dev.gnesny.tunelist.App
 import dev.gnesny.tunelist.search.data.DtoTrackMapper
 import dev.gnesny.tunelist.search.data.GsonConverter
 import dev.gnesny.tunelist.search.data.LocalTrackStorage
@@ -81,9 +80,5 @@ val searchModule = module {
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(ITunesSearchApi::class.java)
-    }
-
-    single<App> {
-        App.instance
     }
 }

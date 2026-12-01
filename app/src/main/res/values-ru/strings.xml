@@ -3,23 +3,21 @@
     <string name="search">Поиск</string>
     <string name="media">Медиатека</string>
     <string name="settings">Настройки</string>
-    <string name="theme_night">Темная тема</string>
+    <string name="theme_night">Тёмная</string>
     <string name="share_app">Поделиться приложением</string>
     <string name="share">Поделиться</string>
     <string name="support_message">Написать в поддержку</string>
     <string name="therms_use">Пользовательское соглашение</string>
-    <string name="share_app_text">Привет! Попробуй Tunelist: https://github.com/GnesnyDmitry/Playlist</string>
+    <string name="share_app_text">Привет! Попробуй Tunelist: https://github.com/GnesnyDmitry/tunelist</string>
     <string name="support_email">gnesnydmitry@gmail.com</string>
     <string name="support_subject">Сообщение разработчику приложения Tunelist</string>
     <string name="support_body">Спасибо за крутое приложение!</string>
     <string name="no_email_client">Нет почтового клиента на устройстве</string>
-    <string name="url">https://github.com/GnesnyDmitry/Playlist</string>
-    <string name="text_for_placeholder_no_connection">Проблемы со связью \n\n Загрузка не удалась. Проверьте \n подключение к интернету</string>
+    <string name="url">https://github.com/GnesnyDmitry/tunelist</string>
     <string name="text_for_placeholder_nothing_found">Ничего не нашлось</string>
     <string name="text_for_btn_update">Обновить</string>
     <string name="history_search">Вы искали</string>
     <string name="clear_history">Очистить историю</string>
-    <string name="timer" translatable="false">00:00</string>
     <string name="duration">Длительность</string>
     <string name="album">Альбом</string>
     <string name="year">Год</string>
@@ -35,10 +33,7 @@
     <string name="create">Создать</string>
     <string name="playlist_created">Плейлист %s создан</string>
     <string name="add_to_playlist">Добавить в плейлист</string>
-    <string name="change_information">Редактировать информацию</string>
     <string name="delete_playlist">Удалить плейлист</string>
-    <string name="open">Открыть</string>
-    <string name="placeholder">плейсхолдер</string>
     <string name="placeholder_connection_problem">Проблемы с сетью</string>
     <string name="save">Сохранить</string>
     <string name="edit">Редактировать</string>
@@ -52,7 +47,28 @@
     <string name="snack_nothing_to_share">В этом плейлисте нет списка треков, которым можно поделиться</string>
     <string name="snack_track_already_added">Трек уже добавлен в плейлист %s</string>
     <string name="snack_track_added">Добавлено в плейлист %s</string>
-    <string name="error_unknown_item">Неизвестный элемент</string>
+
+    <string name="search_hint">Исполнители, песни, альбомы</string>
+    <string name="clear_query">Очистить</string>
+    <string name="search_idle_title">Найдите новый любимый трек</string>
+    <string name="search_idle_subtitle">Поиск по каталогу iTunes и 30-секундные превью</string>
+    <string name="placeholder_nothing_found_hint">Попробуйте другое написание или исполнителя</string>
+    <string name="placeholder_connection_hint">Проверьте подключение к интернету и повторите</string>
+    <string name="empty_library_hint">Нажмите на сердце в плеере, чтобы сохранить трек</string>
+    <string name="playlist_empty_hint">Добавляйте треки из плеера кнопкой +</string>
+    <string name="back">Назад</string>
+    <string name="more">Ещё</string>
+    <string name="add_cover">Добавить обложку</string>
+    <string name="appearance">Оформление</string>
+    <string name="theme_light">Светлая</string>
+    <string name="about">О приложении</string>
+    <string name="settings_footer">Tunelist · Kotlin и Jetpack Compose</string>
+    <string name="now_playing">Сейчас играет</string>
+    <string name="play">Воспроизвести</string>
+    <string name="pause">Пауза</string>
+    <string name="add_to_favorites">Добавить в избранное</string>
+    <string name="remove_from_favorites">Убрать из избранного</string>
+    <string name="about_track">О треке</string>
 
     <plurals name="track_count">
         <item quantity="zero">%d треков</item>

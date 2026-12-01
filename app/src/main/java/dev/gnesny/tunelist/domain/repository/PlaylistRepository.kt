@@ -13,7 +13,7 @@ interface PlaylistRepository {
     suspend fun removePlaylist(playlistId: Long)
     suspend fun updatePlaylist(id: Long, uri: String, name: String, description: String)
     suspend fun addTrack(track: Track, playlistId: Long)
-    suspend fun removeTrack(playlistId: Long, trackId: Int)
+    suspend fun removeTrack(playlistId: Long, trackId: Long)
     suspend fun getTracks(playlistId: Long): List<Track>
     suspend fun isTrackAlreadyInPlaylist(playlistId: Long, trackId: String): Boolean
 }

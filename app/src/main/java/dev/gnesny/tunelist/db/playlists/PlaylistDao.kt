@@ -62,6 +62,13 @@ interface PlaylistDao {
     @Query("UPDATE playlists_tracks SET uri = :uri, name = :name, description = :description WHERE id = :id;")
     suspend fun updatePlaylist(id: Long, uri: String, name: String, description: String)
 
+    @Query(
+        "SELECT t.artworkUrl100 FROM tracks_for_playlist t " +
+            "INNER JOIN tracks_playlist_cross_ref r ON r.trackId = t.id " +
+            "WHERE r.playlistId = :playlistId LIMIT :limit",
+    )
+    suspend fun getArtworkUrls(playlistId: Long, limit: Int): List<String>
+
     @Query("SELECT * FROM playlists_tracks ORDER BY date DESC;")
     fun getPlaylists(): Flow<List<PlaylistEntity>>
 

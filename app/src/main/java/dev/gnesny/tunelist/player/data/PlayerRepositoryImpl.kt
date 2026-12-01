@@ -5,7 +5,7 @@ import dev.gnesny.tunelist.db.tracks.TrackConverter
 import dev.gnesny.tunelist.db.tracks.TracksDataBase
 import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.player.domain.api.PlayerRepository
-import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
+import dev.gnesny.tunelist.player.domain.model.MediaPlayerState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
 
@@ -15,7 +15,7 @@ class PlayerRepositoryImpl(
     private val trackConverter: TrackConverter,
 ) : PlayerRepository {
 
-    override var state = MediaPlayerState.PREPARED
+    override var state = MediaPlayerState.DEFAULT
 
     override suspend fun addToFavorites(track: Track) {
         val entity = trackConverter.trackToEntity(track).copy(isFavorite = true)
@@ -26,7 +26,7 @@ class PlayerRepositoryImpl(
         tracksDataBase.trackDao().deleteTrackEntity(trackConverter.trackToEntity(track).copy(isFavorite = false))
     }
 
-    override fun isFavorite(id: Int): Flow<Boolean> = flow {
+    override fun isFavorite(id: Long): Flow<Boolean> = flow {
         emit(tracksDataBase.trackDao().isFavorite(id))
     }
 
@@ -48,6 +48,14 @@ class PlayerRepositoryImpl(
         return mediaPlayer.currentPosition
     }
 
+    override fun getDuration(): Int {
+        return mediaPlayer.duration
+    }
+
+    override fun seekTo(positionMs: Int) {
+        mediaPlayer.seekTo(positionMs)
+    }
+
     override fun setStopListener(action: () -> Unit) {
         mediaPlayer.setOnCompletionListener {
             state = MediaPlayerState.PREPARED
@@ -67,5 +75,6 @@ class PlayerRepositoryImpl(
             mediaPlayer.stop()
         }
         mediaPlayer.reset()
+        state = MediaPlayerState.DEFAULT
     }
 }

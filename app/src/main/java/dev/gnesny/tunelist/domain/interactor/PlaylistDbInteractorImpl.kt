@@ -25,7 +25,7 @@ class PlaylistDbInteractorImpl(
         playlistRepository.addTrack(track, playlist.id)
     }
 
-    override suspend fun removeTrack(playlistId: Long, trackId: Int) {
+    override suspend fun removeTrack(playlistId: Long, trackId: Long) {
         playlistRepository.removeTrack(playlistId, trackId)
     }
 
@@ -41,7 +41,7 @@ class PlaylistDbInteractorImpl(
         return playlistRepository.getTracks(playlistId)
     }
 
-    override suspend fun isTrackAlreadyInPlaylist(playlistId: Long, trackId: Int): Boolean {
+    override suspend fun isTrackAlreadyInPlaylist(playlistId: Long, trackId: Long): Boolean {
         return playlistRepository.isTrackAlreadyInPlaylist(playlistId, trackId.toString())
     }
 }

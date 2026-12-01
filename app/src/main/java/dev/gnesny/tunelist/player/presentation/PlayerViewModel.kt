@@ -7,34 +7,48 @@ import dev.gnesny.tunelist.domain.interactor.PlaylistDbInteractor
 import dev.gnesny.tunelist.domain.models.Playlist
 import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.player.domain.api.PlayerInteractor
-import dev.gnesny.tunelist.player.ui.model.BottomSheetState
-import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
-import dev.gnesny.tunelist.player.ui.model.PlayButtonState
-import dev.gnesny.tunelist.player.ui.model.PlayerViewState
+import dev.gnesny.tunelist.player.domain.model.PlaybackState
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+
+sealed interface PlayerMessage {
+    data class AddedToPlaylist(val playlistName: String) : PlayerMessage
+    data class AlreadyInPlaylist(val playlistName: String) : PlayerMessage
+}
 
 class PlayerViewModel(
     private val playerInteractor: PlayerInteractor,
     private val playlistDbInteractor: PlaylistDbInteractor,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
-    private val playerViewState = MutableStateFlow<PlayerViewState>(PlayerViewState.PlayBtn(PlayButtonState.PREPARED))
-    private val btnLikeState = MutableStateFlow(false)
+    private val playback = MutableStateFlow(PlaybackState())
+    val playbackState: StateFlow<PlaybackState> = playback.asStateFlow()
 
-    val playerViewStateFlow: StateFlow<PlayerViewState> = playerViewState.asStateFlow()
-    val isFavorite: StateFlow<Boolean> = btnLikeState
+    private val favorite = MutableStateFlow(false)
+    val isFavorite: StateFlow<Boolean> = favorite.asStateFlow()
 
-    private val bottomSheetState = MutableStateFlow<BottomSheetState>(BottomSheetState.Empty)
-    val bottomSheetStateFlow: StateFlow<BottomSheetState> = bottomSheetState.asStateFlow()
+    val playlists: StateFlow<List<Playlist>> = playlistDbInteractor.getPlaylists()
+        .flowOn(ioDispatcher)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), emptyList())
+
+    private val messageChannel = Channel<PlayerMessage>(Channel.BUFFERED)
+    val messages: Flow<PlayerMessage> = messageChannel.receiveAsFlow()
 
     private var mediaServiceController: MediaServiceController? = null
+    private var playbackJob: Job? = null
 
     override fun onCleared() {
         super.onCleared()
@@ -42,63 +56,59 @@ class PlayerViewModel(
         mediaServiceController = null
     }
 
-    fun bindService(controller: MediaServiceController?) {
+    fun bindService(controller: MediaServiceController) {
         mediaServiceController = controller
-
-        viewModelScope.launch {
-            controller?.playerStateFlow?.collect { state ->
-                when (state) {
-                    is PlayerViewState.TrackTime -> playerViewState.emit(state)
-                    is PlayerViewState.PlayBtn -> playerViewState.emit(state)
-                }
-            }
+        playbackJob?.cancel()
+        playbackJob = viewModelScope.launch {
+            controller.playbackState.collect { playback.value = it }
         }
     }
 
-    fun getFavoriteState(id: Int) {
-        viewModelScope.launch(Dispatchers.IO) {
-            playerInteractor.isFavorite(id)
-                .take(1)
-                .collect { btnLikeState.value = it }
+    fun loadFavoriteState(trackId: Long) {
+        viewModelScope.launch(ioDispatcher) {
+            favorite.value = playerInteractor.isFavorite(trackId).first()
         }
     }
 
-    fun onClickAddTrackInPlaylist() {
-        viewModelScope.launch(Dispatchers.IO) {
-            playlistDbInteractor.getPlaylists().collect { list ->
-                if (list.isEmpty()) {
-                    bottomSheetState.emit(BottomSheetState.Empty)
-                } else {
-                    bottomSheetState.emit(BottomSheetState.Playlists(list))
-                }
+    fun onClickedFavorite(track: Track) {
+        viewModelScope.launch(ioDispatcher) {
+            val isFavorite = playerInteractor.isFavorite(track.trackId).first()
+            if (isFavorite) {
+                playerInteractor.removeFromFavorites(track)
+            } else {
+                playerInteractor.handleFavoritesTrack(track)
             }
+            favorite.value = !isFavorite
         }
     }
 
     fun onClickedPlaylist(track: Track, playlist: Playlist) {
-        viewModelScope.launch {
-            if (playlistDbInteractor.isTrackAlreadyInPlaylist(playlist.id, track.trackId)) {
-                bottomSheetState.emit(BottomSheetState.TrackExistInPlaylist(playlist.name))
+        viewModelScope.launch(ioDispatcher) {
+            val message = if (playlistDbInteractor.isTrackAlreadyInPlaylist(playlist.id, track.trackId)) {
+                PlayerMessage.AlreadyInPlaylist(playlist.name)
             } else {
-                withContext(Dispatchers.IO) {
-                    playlistDbInteractor.addToPlaylist(track, playlist)
-                    bottomSheetState.emit(BottomSheetState.AddNewTrackInPlaylist(playlist.name))
-                }
+                playlistDbInteractor.addToPlaylist(track, playlist)
+                PlayerMessage.AddedToPlaylist(playlist.name)
             }
+            messageChannel.send(message)
         }
     }
 
-    fun onClickBtnLike(track: Track) {
-        viewModelScope.launch(Dispatchers.IO) {
-            playerInteractor.isFavorite(track.trackId).collect { isFavorite ->
-                if (isFavorite) {
-                    playerInteractor.removeFromFavorites(track)
-                } else {
-                    playerInteractor.handleFavoritesTrack(track)
-                }
-                btnLikeState.value = !isFavorite
-            }
-        }
+    fun onClickedPlayPause() {
+        val controller = mediaServiceController ?: return
+        if (playback.value.isPlaying) controller.pause() else controller.play()
+    }
+
+    fun onSeek(positionMs: Int) {
+        mediaServiceController?.seekTo(positionMs)
+    }
+
+    fun preparePlayer(url: String) {
+        mediaServiceController?.prepareMediaPlayer(url)
+    }
+
+    fun pause() {
+        mediaServiceController?.pause()
     }
 
     fun showNotification(title: String, artist: String) {
@@ -109,24 +119,7 @@ class PlayerViewModel(
         mediaServiceController?.hideNotification()
     }
 
-    fun preparePlayer(url: String) {
-        mediaServiceController?.prepareMediaPlayer(url)
-    }
-
-    fun stopTrack() {
-        mediaServiceController?.pause()
-    }
-
-    fun onClickedBtnPlay() {
-        when (playerInteractor.getState()) {
-            MediaPlayerState.PREPARED -> onTrackStart()
-            MediaPlayerState.PLAYING -> stopTrack()
-            MediaPlayerState.PAUSED -> onTrackStart()
-            MediaPlayerState.DEFAULT -> playerViewState.value = PlayerViewState.PlayBtn(PlayButtonState.PREPARED)
-        }
-    }
-
-    private fun onTrackStart() {
-        mediaServiceController?.play()
+    private companion object {
+        const val STOP_TIMEOUT_MS = 5_000L
     }
 }
