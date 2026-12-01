@@ -41,7 +41,6 @@ android {
     }
 
     buildFeatures {
-        viewBinding = true
         compose = true
     }
 
@@ -61,40 +60,34 @@ ktlint {
 }
 
 dependencies {
-
-    // Glide
-    implementation(libs.glide)
-    // Retrofit
-    implementation(libs.retrofit)
-    implementation(libs.converterGson)
-    implementation(libs.gson)
+    // Compose
+    implementation(platform(libs.compose.bom))
+    implementation(libs.compose.ui)
+    implementation(libs.compose.ui.tooling.preview)
+    implementation(libs.compose.material3)
+    implementation(libs.compose.material.icons)
+    implementation(libs.activity.compose)
+    implementation(libs.navigation.compose)
+    implementation(libs.lifecycle.runtime.compose)
+    implementation(libs.coil.compose)
+    implementation(libs.palette)
+    debugImplementation(libs.compose.ui.tooling)
     // Koin
     implementation(libs.koin)
     implementation(libs.koin.compose)
-    // Fragments
-    implementation(libs.fragments)
-    // ViewPager2
-    implementation(libs.viewpager2)
+    // Network
+    implementation(libs.retrofit)
+    implementation(libs.converterGson)
+    implementation(libs.gson)
     // Coroutines
     implementation(libs.coroutines.android)
     // Room
     implementation(libs.bundles.room)
     ksp(libs.room.compiler)
-    // Compose
-    implementation(libs.compose)
-    implementation(libs.activity.compose)
-    implementation(libs.coil.compose)
-    implementation(libs.accompanist.pager)
-    implementation(libs.accompanist.pager.indicators)
-    debugImplementation(libs.compose.ui.tooling)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
-    implementation(libs.material)
-    implementation(libs.androidx.activity)
-    implementation(libs.androidx.constraintlayout)
-    implementation(libs.androidx.navigation.fragment.ktx)
-    implementation(libs.androidx.navigation.ui.ktx)
+
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.mockk)
