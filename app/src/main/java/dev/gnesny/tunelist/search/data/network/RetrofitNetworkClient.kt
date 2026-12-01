@@ -3,11 +3,8 @@ package dev.gnesny.tunelist.search.data.network
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
-import dev.gnesny.tunelist.App
 import dev.gnesny.tunelist.search.data.dto.Response
 import dev.gnesny.tunelist.search.data.dto.TrackSearchRequest
-import retrofit2.Retrofit
-import retrofit2.converter.gson.GsonConverterFactory
 
 class RetrofitNetworkClient(
     private val imdbService: ITunesSearchApi,
@@ -15,7 +12,6 @@ class RetrofitNetworkClient(
 ) : NetworkClient {
 
     override suspend fun doRequest(dto: Any): Response {
-
         if (!isConnected()) return Response().apply { resultCode = -1 }
 
         if (dto !is TrackSearchRequest) return Response().apply { resultCode = 400 }
@@ -27,7 +23,7 @@ class RetrofitNetworkClient(
 
     private fun isConnected(): Boolean {
         val connectivityManager = context.getSystemService(
-            Context.CONNECTIVITY_SERVICE
+            Context.CONNECTIVITY_SERVICE,
         ) as ConnectivityManager
         val capabilities =
             connectivityManager.getNetworkCapabilities(connectivityManager.activeNetwork)
@@ -42,4 +38,3 @@ class RetrofitNetworkClient(
         return false
     }
 }
-

@@ -5,7 +5,7 @@ import dev.gnesny.tunelist.domain.models.Track
 
 class LocalTrackStorage(
     private val gsonConverter: GsonConverter,
-    private val sharedPreferences: SharedPreferences
+    private val sharedPreferences: SharedPreferences,
 ) {
     fun writeData(key: String, list: MutableList<Track>) {
         sharedPreferences.edit().putString(key, gsonConverter.dataToJson(list)).apply()
@@ -13,8 +13,11 @@ class LocalTrackStorage(
 
     fun readData(key: String): MutableList<Track> {
         val json = sharedPreferences.getString(key, null)
-        return if (json == null) mutableListOf()
-        else gsonConverter.dataFromJson(json)
+        return if (json == null) {
+            mutableListOf()
+        } else {
+            gsonConverter.dataFromJson(json)
+        }
     }
 
     fun clearSharedPreference(key: String) {

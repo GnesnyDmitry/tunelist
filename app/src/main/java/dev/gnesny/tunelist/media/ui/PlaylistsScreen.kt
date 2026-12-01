@@ -32,12 +32,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import dev.gnesny.tunelist.theme.CustomTheme
-import dev.gnesny.tunelist.compose.Placeholder
 import dev.gnesny.tunelist.R
+import dev.gnesny.tunelist.compose.Placeholder
 import dev.gnesny.tunelist.domain.models.Playlist
 import dev.gnesny.tunelist.main.MainActivity
 import dev.gnesny.tunelist.media.presentation.PlaylistsViewModel
+import dev.gnesny.tunelist.theme.CustomTheme
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -49,7 +49,7 @@ fun PlaylistScreen() {
     PlaylistScreenContent(
         state = viewModel.playlistScreenUiStateMapper.map(state),
         onClickPlaylist = { viewModel.goToPlaylist(context, it) },
-        onClickCreatePlaylist = { viewModel.goToCreatePlaylist(context) }
+        onClickCreatePlaylist = { viewModel.goToCreatePlaylist(context) },
     )
 }
 
@@ -59,10 +59,12 @@ fun PlaylistScreenContent(
     onClickPlaylist: (Long) -> Unit,
     onClickCreatePlaylist: () -> Unit,
 ) {
-    Column(modifier = Modifier
-        .fillMaxSize()
-        .background(CustomTheme.colors.background),
-        horizontalAlignment = Alignment.CenterHorizontally) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(CustomTheme.colors.background),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
         Button(
             modifier = Modifier
                 .padding(vertical = 20.dp, horizontal = 20.dp)
@@ -71,12 +73,12 @@ fun PlaylistScreenContent(
             onClick = { onClickCreatePlaylist() },
             colors = ButtonDefaults.buttonColors(
                 backgroundColor = CustomTheme.colors.secondBackground,
-                contentColor = CustomTheme.colors.secondText
-            )
+                contentColor = CustomTheme.colors.secondText,
+            ),
         ) {
             Text(
                 style = CustomTheme.typography.secondSmall,
-                text = stringResource(R.string.new_playlist)
+                text = stringResource(R.string.new_playlist),
             )
         }
         PlaylistGrid(state.playlists, onClickPlaylist)
@@ -92,7 +94,7 @@ fun PlaylistGrid(playlists: List<Playlist>, onClickPlaylist: (Long) -> Unit) {
             .fillMaxSize()
             .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         items(playlists) { playlist ->
             PlaylistItem(playlist, onClickPlaylist)
@@ -106,7 +108,7 @@ fun PlaylistItem(playlist: Playlist, onClickPlaylist: (Long) -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .wrapContentHeight()
-            .clickable { onClickPlaylist(playlist.id) }
+            .clickable { onClickPlaylist(playlist.id) },
     ) {
         AsyncImage(
             model = playlist.uri,
@@ -116,7 +118,7 @@ fun PlaylistItem(playlist: Playlist, onClickPlaylist: (Long) -> Unit) {
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(12.dp)),
         )
         Spacer(modifier = Modifier.height(6.dp))
         Text(
@@ -124,16 +126,16 @@ fun PlaylistItem(playlist: Playlist, onClickPlaylist: (Long) -> Unit) {
             style = CustomTheme.typography.secondSmall,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            color = CustomTheme.colors.text
+            color = CustomTheme.colors.text,
         )
         Text(
             text = pluralStringResource(
                 id = R.plurals.track_count,
                 count = playlist.trackCount,
-                playlist.trackCount
+                playlist.trackCount,
             ),
             style = CustomTheme.typography.small,
-            color = CustomTheme.colors.text
+            color = CustomTheme.colors.text,
         )
     }
 }

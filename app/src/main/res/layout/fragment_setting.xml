@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:background="@color/yp_interface"
     android:orientation="vertical"
-    tools:context=".setting.ui.SettingFrag">
+    tools:context=".setting.ui.SettingFragment">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/settings_root_toolbar"

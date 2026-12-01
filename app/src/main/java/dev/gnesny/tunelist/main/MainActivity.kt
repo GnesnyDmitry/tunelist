@@ -5,9 +5,8 @@ import android.view.View
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
-import dev.gnesny.tunelist.R
 import com.google.android.material.bottomnavigation.BottomNavigationView
-
+import dev.gnesny.tunelist.R
 
 class MainActivity : AppCompatActivity() {
 
@@ -22,8 +21,19 @@ class MainActivity : AppCompatActivity() {
         bottomNavigationView.setupWithNavController(navController)
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
-            bottomNavigationView.visibility = if (destination.id in listOf(R.id.albumFrag, R.id.editPlaylistFrag, R.id.playlistFrag))
-                View.GONE else View.VISIBLE
+            bottomNavigationView.visibility = if (destination.id in HIDDEN_NAV_DESTINATIONS) {
+                View.GONE
+            } else {
+                View.VISIBLE
+            }
         }
+    }
+
+    private companion object {
+        val HIDDEN_NAV_DESTINATIONS = setOf(
+            R.id.albumFragment,
+            R.id.editPlaylistFragment,
+            R.id.playlistFragment,
+        )
     }
 }

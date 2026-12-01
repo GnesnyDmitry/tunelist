@@ -5,7 +5,7 @@ import androidx.lifecycle.viewModelScope
 import dev.gnesny.tunelist.domain.interactor.PlaylistDbInteractor
 import dev.gnesny.tunelist.domain.models.Playlist
 import dev.gnesny.tunelist.domain.models.Track
-import dev.gnesny.tunelist.playlist.ui.model.PlaylistState
+import dev.gnesny.tunelist.playlist.ui.PlaylistState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -28,7 +28,7 @@ class PlaylistViewModel(
     }
 
     fun getTimeAllTracks(tracks: List<Track>): Int {
-           return tracks.sumOf { it.trackTimeMillis }
+        return tracks.sumOf { it.trackTimeMillis }
     }
 
     fun getPlaylist() {

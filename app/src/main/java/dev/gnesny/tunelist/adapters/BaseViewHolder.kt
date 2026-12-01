@@ -6,9 +6,9 @@ import androidx.recyclerview.widget.RecyclerView
 
 abstract class BaseViewHolder<T>(
     parent: ViewGroup,
-    layoutId: Int
+    layoutId: Int,
 ) : RecyclerView.ViewHolder(
-    LayoutInflater.from(parent.context).inflate(layoutId, parent, false)
+    LayoutInflater.from(parent.context).inflate(layoutId, parent, false),
 ) {
 
     abstract fun bind(item: T)

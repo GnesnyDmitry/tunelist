@@ -1,8 +1,8 @@
 package dev.gnesny.tunelist.player.data
 
 import android.media.MediaPlayer
-import dev.gnesny.tunelist.db.TracksDataBase.TrackConverter
-import dev.gnesny.tunelist.db.TracksDataBase.TracksDataBase
+import dev.gnesny.tunelist.db.tracks.TrackConverter
+import dev.gnesny.tunelist.db.tracks.TracksDataBase
 import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.player.domain.api.PlayerRepository
 import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.flow
 class PlayerRepositoryImpl(
     private val mediaPlayer: MediaPlayer,
     private val tracksDataBase: TracksDataBase,
-    private val trackConverter: TrackConverter
+    private val trackConverter: TrackConverter,
 ) : PlayerRepository {
 
     override var state = MediaPlayerState.PREPARED
@@ -33,11 +33,9 @@ class PlayerRepositoryImpl(
     override fun prepareMediaPlayer(url: String) {
         mediaPlayer.apply {
             reset()
-//            setOnPreparedListener { state = MediaPlayerState.PREPARED }
             setDataSource(url)
             prepare()
             state = MediaPlayerState.PREPARED
-            println("qqq $state")
         }
     }
 

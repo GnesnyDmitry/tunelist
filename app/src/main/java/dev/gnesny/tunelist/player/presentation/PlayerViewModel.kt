@@ -1,37 +1,30 @@
 package dev.gnesny.tunelist.player.presentation
 
 import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.gnesny.tunelist.MediaServiceController
 import dev.gnesny.tunelist.domain.interactor.PlaylistDbInteractor
 import dev.gnesny.tunelist.domain.models.Playlist
 import dev.gnesny.tunelist.domain.models.Track
-import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
 import dev.gnesny.tunelist.player.domain.api.PlayerInteractor
 import dev.gnesny.tunelist.player.ui.model.BottomSheetState
+import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
 import dev.gnesny.tunelist.player.ui.model.PlayButtonState
 import dev.gnesny.tunelist.player.ui.model.PlayerViewState
-import dev.gnesny.tunelist.tools.DELAY300L
-import dev.gnesny.tunelist.tools.SingleLiveEvent
+import dev.gnesny.tunelist.util.SingleLiveEvent
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
-
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 class PlayerViewModel(
     private val playerInteractor: PlayerInteractor,
-    private val playlistDbInteractor: PlaylistDbInteractor
+    private val playlistDbInteractor: PlaylistDbInteractor,
 ) : ViewModel() {
 
     private val playerViewState = MutableStateFlow<PlayerViewState>(PlayerViewState.PlayBtn(PlayButtonState.PREPARED))
@@ -75,17 +68,20 @@ class PlayerViewModel(
     fun onClickAddTrackInPlaylist() {
         viewModelScope.launch(Dispatchers.IO) {
             playlistDbInteractor.getPlaylists().collect { list ->
-                if (list.isEmpty()) bottomSheetState.emit(BottomSheetState.Empty)
-                else bottomSheetState.emit(BottomSheetState.Playlists(list))
+                if (list.isEmpty()) {
+                    bottomSheetState.emit(BottomSheetState.Empty)
+                } else {
+                    bottomSheetState.emit(BottomSheetState.Playlists(list))
+                }
             }
         }
     }
 
     fun onClickedPlaylist(track: Track, playlist: Playlist) {
         viewModelScope.launch {
-            println("qqqq ${playlist.trackList}\n${track.trackId}")
-            if (playlistDbInteractor.isTrackAlreadyInPlaylist(playlist.id, track.trackId)) bottomSheetState.emit(BottomSheetState.TrackExistInPlaylist(playlist.name))
-            else {
+            if (playlistDbInteractor.isTrackAlreadyInPlaylist(playlist.id, track.trackId)) {
+                bottomSheetState.emit(BottomSheetState.TrackExistInPlaylist(playlist.name))
+            } else {
                 withContext(Dispatchers.IO) {
                     playlistDbInteractor.addToPlaylist(track, playlist)
                     bottomSheetState.emit(BottomSheetState.AddNewTrackInPlaylist(playlist.name))
@@ -97,10 +93,11 @@ class PlayerViewModel(
     fun onClickBtnLike(track: Track) {
         viewModelScope.launch(Dispatchers.IO) {
             playerInteractor.isFavorite(track.trackId).collect { isFavorite ->
-                if (isFavorite)
+                if (isFavorite) {
                     playerInteractor.removeFromFavorites(track)
-                else
+                } else {
                     playerInteractor.handleFavoritesTrack(track)
+                }
                 btnLikeState.postValue(!isFavorite)
             }
         }

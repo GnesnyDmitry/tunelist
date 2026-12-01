@@ -1,7 +1,7 @@
 package dev.gnesny.tunelist.media.data
 
-import dev.gnesny.tunelist.db.TracksDataBase.TrackConverter
-import dev.gnesny.tunelist.db.TracksDataBase.TracksDataBase
+import dev.gnesny.tunelist.db.tracks.TrackConverter
+import dev.gnesny.tunelist.db.tracks.TracksDataBase
 import dev.gnesny.tunelist.media.domain.FavoriteTracksRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.stateIn
 
 class FavoriteTracksRepositoryImpl(
     private val tracksDataBase: TracksDataBase,
-    private val trackConverter: TrackConverter
+    private val trackConverter: TrackConverter,
 ) : FavoriteTracksRepository {
 
     override val trackFlow = tracksDataBase.trackDao()
@@ -21,6 +21,6 @@ class FavoriteTracksRepositoryImpl(
         .stateIn(
             scope = CoroutineScope(Dispatchers.IO + SupervisorJob()),
             started = SharingStarted.Eagerly,
-            initialValue = emptyList()
+            initialValue = emptyList(),
         )
 }

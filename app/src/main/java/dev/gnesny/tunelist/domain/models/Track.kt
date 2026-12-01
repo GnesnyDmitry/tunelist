@@ -5,7 +5,7 @@ import kotlinx.parcelize.Parcelize
 
 @Parcelize
 data class Track(
-    val trackId : Int,
+    val trackId: Int,
     val trackName: String,
     val artistName: String,
     val trackTimeMillis: Int,
@@ -15,5 +15,5 @@ data class Track(
     val primaryGenreName: String,
     val country: String,
     val previewUrl: String?,
-    val isFavorite: Boolean = false
+    val isFavorite: Boolean = false,
 ) : Parcelable

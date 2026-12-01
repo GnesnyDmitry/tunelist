@@ -11,4 +11,4 @@ data class Playlist(
     val description: String = "",
     val trackList: List<String> = emptyList(),
     val trackCount: Int = 0,
-): Parcelable
+) : Parcelable

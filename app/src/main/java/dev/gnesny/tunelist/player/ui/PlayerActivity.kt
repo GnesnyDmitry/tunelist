@@ -17,11 +17,13 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.google.android.material.snackbar.Snackbar
 import dev.gnesny.tunelist.MediaService
 import dev.gnesny.tunelist.MediaServiceController
-import dev.gnesny.tunelist.adapters.playlistsBottomSheetAdapter
 import dev.gnesny.tunelist.R
-import dev.gnesny.tunelist.creat_album.ui.CreatePlaylistFrag
+import dev.gnesny.tunelist.adapters.PlaylistsBottomSheetAdapter
+import dev.gnesny.tunelist.createplaylist.ui.CreatePlaylistFragment
 import dev.gnesny.tunelist.databinding.ActivityAudioPlayerBinding
 import dev.gnesny.tunelist.domain.models.Playlist
 import dev.gnesny.tunelist.domain.models.Track
@@ -29,10 +31,8 @@ import dev.gnesny.tunelist.player.presentation.PlayerViewModel
 import dev.gnesny.tunelist.player.ui.model.BottomSheetState
 import dev.gnesny.tunelist.player.ui.model.PlayButtonState
 import dev.gnesny.tunelist.player.ui.model.PlayerViewState
-import dev.gnesny.tunelist.search.ui.SearchFrag
-import dev.gnesny.tunelist.tools.getTimeFormat
-import com.google.android.material.bottomsheet.BottomSheetBehavior
-import com.google.android.material.snackbar.Snackbar
+import dev.gnesny.tunelist.util.TRACK_KEY
+import dev.gnesny.tunelist.util.getTimeFormat
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
@@ -42,7 +42,7 @@ class PlayerActivity : AppCompatActivity() {
     private lateinit var btnPlay: PlaybackButtonView
     private val viewModel by viewModel<PlayerViewModel>()
     private val router = PlayerRouter(this)
-    private val playlistAdapter by lazy { playlistsBottomSheetAdapter() }
+    private val playlistAdapter by lazy { PlaylistsBottomSheetAdapter() }
     private val bottomSheetContainer by lazy { findViewById<ConstraintLayout>(R.id.bottom_sheet) }
     private val bottomSheetBehavior by lazy { BottomSheetBehavior.from(bottomSheetContainer) }
     private var serviceBound = false
@@ -88,12 +88,15 @@ class PlayerActivity : AppCompatActivity() {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
-                != PackageManager.PERMISSION_GRANTED) {
-                ActivityCompat.requestPermissions(this,
-                    arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+                != PackageManager.PERMISSION_GRANTED
+            ) {
+                ActivityCompat.requestPermissions(
+                    this,
+                    arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+                    1,
+                )
             }
         }
-
 
         val serviceIntent = Intent(this, MediaService::class.java)
         ContextCompat.startForegroundService(this, serviceIntent)
@@ -111,9 +114,7 @@ class PlayerActivity : AppCompatActivity() {
 
         track.let {
             viewModel.getFavoriteState(track.trackId)
-//            track.previewUrl?.let { url -> viewModel.preparePlayer(url) }
             binding.apply {
-
                 Glide.with(root)
                     .load(it.artworkUrl100.replaceAfterLast('/', "512x512bb.jpg"))
                     .placeholder(R.drawable.player_placeholder)
@@ -151,7 +152,7 @@ class PlayerActivity : AppCompatActivity() {
         binding.bottomSheet.newAlbum.setOnClickListener {
             hideBottomSheet()
             supportFragmentManager.beginTransaction()
-                .replace(R.id.player_containerView, CreatePlaylistFrag.newInstance())
+                .replace(R.id.player_containerView, CreatePlaylistFragment.newInstance())
                 .addToBackStack(null)
                 .commit()
         }
@@ -195,11 +196,11 @@ class PlayerActivity : AppCompatActivity() {
                     }
 
                     is BottomSheetState.TrackExistInPlaylist -> {
-                        showSnackbar("Трек уже добавлен в плейлист ${state.playlistName}")
+                        showSnackbar(getString(R.string.snack_track_already_added, state.playlistName))
                     }
 
                     is BottomSheetState.AddNewTrackInPlaylist -> {
-                        showSnackbar("Добавлено в плейлист ${state.playlistName}")
+                        showSnackbar(getString(R.string.snack_track_added, state.playlistName))
                         hideBottomSheet()
                     }
                 }
@@ -225,24 +226,23 @@ class PlayerActivity : AppCompatActivity() {
         bottomSheetBehavior.state = BottomSheetBehavior.STATE_HIDDEN
     }
 
-
     private fun initBottomSheet() {
         bottomSheetBehavior.apply {
             state = BottomSheetBehavior.STATE_HIDDEN
             bottomSheetBehavior.addBottomSheetCallback(object :
                 BottomSheetBehavior.BottomSheetCallback() {
-                override fun onSlide(bottomSheet: View, slideOffset: Float) {}
+                override fun onSlide(bottomSheet: View, slideOffset: Float) { /* no-op */ }
                 override fun onStateChanged(bottomSheet: View, newState: Int) {
                     when (newState) {
                         BottomSheetBehavior.STATE_HIDDEN -> {
                             binding.coordinator.setBackgroundColor(
-                                ContextCompat.getColor(this@PlayerActivity, R.color.transparent)
+                                ContextCompat.getColor(this@PlayerActivity, R.color.transparent),
                             )
                         }
 
                         else -> {
                             binding.coordinator.setBackgroundColor(
-                                ContextCompat.getColor(this@PlayerActivity, R.color.background)
+                                ContextCompat.getColor(this@PlayerActivity, R.color.background),
                             )
                         }
                     }
@@ -258,10 +258,10 @@ class PlayerActivity : AppCompatActivity() {
     private fun getTrack(): Track {
         val track: Track? =
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-                intent.getParcelableExtra(SearchFrag.TRACK_KEY, Track::class.java)
+                intent.getParcelableExtra(TRACK_KEY, Track::class.java)
             } else {
                 @Suppress("DEPRECATION")
-                intent.getParcelableExtra(SearchFrag.TRACK_KEY)
+                intent.getParcelableExtra(TRACK_KEY)
             }
         return requireNotNull(track)
     }
@@ -271,6 +271,14 @@ class PlayerActivity : AppCompatActivity() {
         if (serviceBound) {
             unbindService(serviceConnection)
             serviceBound = false
+        }
+    }
+
+    companion object {
+        fun start(context: Context, track: Track) {
+            context.startActivity(
+                Intent(context, PlayerActivity::class.java).putExtra(TRACK_KEY, track),
+            )
         }
     }
 }

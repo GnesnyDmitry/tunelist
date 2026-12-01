@@ -1,6 +1,5 @@
 package dev.gnesny.tunelist
 
-import android.net.Uri
 import dev.gnesny.tunelist.player.ui.model.PlayerViewState
 import kotlinx.coroutines.flow.StateFlow
 

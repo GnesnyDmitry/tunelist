@@ -36,7 +36,7 @@ fun MediaScreen() {
 
     Column(
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxSize(),
     ) {
         TopAppBar(
             backgroundColor = CustomTheme.colors.background,
@@ -44,9 +44,9 @@ fun MediaScreen() {
             title = {
                 Text(
                     style = CustomTheme.typography.medium,
-                    text = stringResource(R.string.media)
+                    text = stringResource(R.string.media),
                 )
-            }
+            },
         )
         TabRow(
             backgroundColor = CustomTheme.colors.background,
@@ -60,9 +60,9 @@ fun MediaScreen() {
                         .wrapContentWidth(Alignment.CenterHorizontally)
                         .width(140.dp)
                         .height(2.dp)
-                        .background(CustomTheme.colors.secondBackground, shape = RoundedCornerShape(1.5.dp))
+                        .background(CustomTheme.colors.secondBackground, shape = RoundedCornerShape(1.5.dp)),
                 )
-            }
+            },
         ) {
             Tab(
                 selected = selectedTabIndex == 0,
@@ -73,9 +73,9 @@ fun MediaScreen() {
                     Text(
                         color = CustomTheme.colors.text,
                         style = CustomTheme.typography.secondSmall,
-                        text = stringResource(R.string.favorites_tracks)
+                        text = stringResource(R.string.favorites_tracks),
                     )
-                       },
+                },
             )
             Tab(
                 selected = selectedTabIndex == 1,
@@ -86,8 +86,9 @@ fun MediaScreen() {
                     Text(
                         color = CustomTheme.colors.text,
                         style = CustomTheme.typography.secondSmall,
-                        text = stringResource(R.string.playlists)
-                    ) },
+                        text = stringResource(R.string.playlists),
+                    )
+                },
             )
         }
 
@@ -95,7 +96,7 @@ fun MediaScreen() {
             state = pagerState,
             modifier = Modifier
                 .fillMaxWidth()
-                .weight(1f)
+                .weight(1f),
         ) { page ->
             when (page) {
                 0 -> FavoriteTracksScreen()
@@ -104,7 +105,3 @@ fun MediaScreen() {
         }
     }
 }
-
-
-
-

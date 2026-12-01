@@ -1,6 +1,6 @@
 package dev.gnesny.tunelist.adapters
 
-class PlaylistBottomSheetAdapter: TrackAdapter() {
+class PlaylistBottomSheetAdapter : TrackAdapter() {
 
     var longClick: ((Int) -> Unit)? = null
 
@@ -9,6 +9,9 @@ class PlaylistBottomSheetAdapter: TrackAdapter() {
         val track = items[position]
         holder.bind(track)
         holder.itemView.setOnClickListener { action!!.invoke(track) }
-        holder.itemView.setOnLongClickListener { longClick!!.invoke(track.trackId); true }
+        holder.itemView.setOnLongClickListener {
+            longClick!!.invoke(track.trackId)
+            true
+        }
     }
 }

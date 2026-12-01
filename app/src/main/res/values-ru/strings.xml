@@ -1,0 +1,72 @@
+<resources>
+    <string name="app_name">Tunelist</string>
+    <string name="search">Поиск</string>
+    <string name="media">Медиатека</string>
+    <string name="settings">Настройки</string>
+    <string name="theme_night">Темная тема</string>
+    <string name="share_app">Поделиться приложением</string>
+    <string name="share">Поделиться</string>
+    <string name="support_message">Написать в поддержку</string>
+    <string name="therms_use">Пользовательское соглашение</string>
+    <string name="share_app_text">Привет! Попробуй Tunelist: https://github.com/GnesnyDmitry/Playlist</string>
+    <string name="support_email">gnesnydmitry@gmail.com</string>
+    <string name="support_subject">Сообщение разработчику приложения Tunelist</string>
+    <string name="support_body">Спасибо за крутое приложение!</string>
+    <string name="no_email_client">Нет почтового клиента на устройстве</string>
+    <string name="url">https://github.com/GnesnyDmitry/Playlist</string>
+    <string name="text_for_placeholder_no_connection">Проблемы со связью \n\n Загрузка не удалась. Проверьте \n подключение к интернету</string>
+    <string name="text_for_placeholder_nothing_found">Ничего не нашлось</string>
+    <string name="text_for_btn_update">Обновить</string>
+    <string name="history_search">Вы искали</string>
+    <string name="clear_history">Очистить историю</string>
+    <string name="timer" translatable="false">00:00</string>
+    <string name="duration">Длительность</string>
+    <string name="album">Альбом</string>
+    <string name="year">Год</string>
+    <string name="genre">Жанр</string>
+    <string name="country">Страна</string>
+    <string name="favorites_tracks">Избранные треки</string>
+    <string name="playlists">Плейлисты</string>
+    <string name="empty_library">Ваша медиатека пуста</string>
+    <string name="empty_playlist">Вы не создали \n ни одного плейлиста</string>
+    <string name="new_playlist">Новый плейлист</string>
+    <string name="name_for_album">Название*</string>
+    <string name="description_for_album">Описание</string>
+    <string name="create">Создать</string>
+    <string name="playlist_created">Плейлист %s создан</string>
+    <string name="add_to_playlist">Добавить в плейлист</string>
+    <string name="change_information">Редактировать информацию</string>
+    <string name="delete_playlist">Удалить плейлист</string>
+    <string name="open">Открыть</string>
+    <string name="placeholder">плейсхолдер</string>
+    <string name="placeholder_connection_problem">Проблемы с сетью</string>
+    <string name="save">Сохранить</string>
+    <string name="edit">Редактировать</string>
+    <string name="dialog_cancel_creation_title">Завершить создание плейлиста?</string>
+    <string name="dialog_cancel_creation_message">Все несохранённые данные будут потеряны</string>
+    <string name="dialog_no">Нет</string>
+    <string name="dialog_yes">Да</string>
+    <string name="dialog_delete_playlist_title">Хотите удалить плейлист?</string>
+    <string name="dialog_delete_track_title">Хотите удалить трек?</string>
+    <string name="snack_playlist_empty">В плейлисте нет треков</string>
+    <string name="snack_nothing_to_share">В этом плейлисте нет списка треков, которым можно поделиться</string>
+    <string name="snack_track_already_added">Трек уже добавлен в плейлист %s</string>
+    <string name="snack_track_added">Добавлено в плейлист %s</string>
+    <string name="error_unknown_item">Неизвестный элемент</string>
+
+    <plurals name="track_count">
+        <item quantity="zero">%d треков</item>
+        <item quantity="one">%d трек</item>
+        <item quantity="few">%d трека</item>
+        <item quantity="many">%d треков</item>
+        <item quantity="other">%d треков</item>
+    </plurals>
+
+    <plurals name="minutes_count">
+        <item quantity="zero">%d минут</item>
+        <item quantity="one">%d минута</item>
+        <item quantity="few">%d минуты</item>
+        <item quantity="many">%d минут</item>
+        <item quantity="other">%d минут</item>
+    </plurals>
+</resources>

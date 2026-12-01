@@ -14,7 +14,7 @@ import dev.gnesny.tunelist.player.domain.api.PlayerInteractor
 import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
 import dev.gnesny.tunelist.player.ui.model.PlayButtonState
 import dev.gnesny.tunelist.player.ui.model.PlayerViewState
-import dev.gnesny.tunelist.tools.DELAY300L
+import dev.gnesny.tunelist.util.DELAY300L
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -94,10 +94,8 @@ class MediaService : Service(), MediaServiceController, KoinComponent {
     }
 
     private fun trackTimer() {
-        println("qqq ${interactor.getTime()}")
         timerJob = coroutineScope.launch {
             while (interactor.getState() == MediaPlayerState.PLAYING) {
-                println("qqq ${interactor.getTime()}")
                 playerState.value = PlayerViewState.TrackTime(interactor.getTime())
                 delay(DELAY300L)
             }
@@ -120,7 +118,7 @@ class MediaService : Service(), MediaServiceController, KoinComponent {
             val channel = NotificationChannel(
                 notificationChannelId,
                 "Audio Playback",
-                NotificationManager.IMPORTANCE_LOW
+                NotificationManager.IMPORTANCE_LOW,
             )
             val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
             manager.createNotificationChannel(channel)

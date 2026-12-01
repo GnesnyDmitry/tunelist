@@ -19,23 +19,20 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import dev.gnesny.tunelist.theme.CustomTheme
 import dev.gnesny.tunelist.R
 import dev.gnesny.tunelist.domain.models.Track
-import dev.gnesny.tunelist.tools.getTimeFormat
+import dev.gnesny.tunelist.theme.CustomTheme
+import dev.gnesny.tunelist.util.getTimeFormat
 
 @Composable
-fun TrackListItem(
-    track: Track,
-    onClickTrack: (Track) -> Unit
-) {
+fun TrackListItem(track: Track, onClickTrack: (Track) -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClickTrack(track) }
             .padding(8.dp)
             .background(CustomTheme.colors.background),
-        verticalAlignment = Alignment.CenterVertically
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         AsyncImage(
             model = track.artworkUrl100,
@@ -43,20 +40,20 @@ fun TrackListItem(
             modifier = Modifier.size(48.dp),
             placeholder = painterResource(R.drawable.placeholder),
             error = painterResource(R.drawable.placeholder),
-            contentScale = ContentScale.Crop
+            contentScale = ContentScale.Crop,
         )
         Column(
             modifier = Modifier
                 .weight(1f)
                 .padding(start = 5.dp),
-            verticalArrangement = Arrangement.Center
+            verticalArrangement = Arrangement.Center,
         ) {
             Text(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 style = CustomTheme.typography.secondSmall,
                 color = CustomTheme.colors.text,
-                text = track.trackName
+                text = track.trackName,
             )
             Row {
                 Text(
@@ -64,7 +61,7 @@ fun TrackListItem(
                     overflow = TextOverflow.Ellipsis,
                     style = CustomTheme.typography.small,
                     color = CustomTheme.colors.thirdText,
-                    text = track.artistName
+                    text = track.artistName,
                 )
                 Image(painter = painterResource(R.drawable.circle), contentDescription = null)
                 Text(
@@ -72,7 +69,7 @@ fun TrackListItem(
                     overflow = TextOverflow.Ellipsis,
                     style = CustomTheme.typography.small,
                     color = CustomTheme.colors.thirdText,
-                    text = track.trackTimeMillis.getTimeFormat()
+                    text = track.trackTimeMillis.getTimeFormat(),
                 )
             }
         }

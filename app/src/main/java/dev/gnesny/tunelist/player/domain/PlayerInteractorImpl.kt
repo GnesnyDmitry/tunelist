@@ -1,14 +1,10 @@
 package dev.gnesny.tunelist.player.domain
 
 import dev.gnesny.tunelist.domain.models.Track
-import dev.gnesny.tunelist.media.domain.FavoriteTracksRepository
-import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
 import dev.gnesny.tunelist.player.domain.api.PlayerInteractor
 import dev.gnesny.tunelist.player.domain.api.PlayerRepository
-import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
+import dev.gnesny.tunelist.player.ui.model.MediaPlayerState
 import kotlinx.coroutines.flow.Flow
-import kotlin.coroutines.coroutineContext
 
 class PlayerInteractorImpl(
     private val playerRepository: PlayerRepository,
@@ -19,11 +15,11 @@ class PlayerInteractorImpl(
     }
 
     override suspend fun handleFavoritesTrack(track: Track) {
-          playerRepository.addToFavorites(track)
+        playerRepository.addToFavorites(track)
     }
 
     override suspend fun removeFromFavorites(track: Track) {
-            playerRepository.removeFromFavorites(track)
+        playerRepository.removeFromFavorites(track)
     }
 
     override fun prepareMediaPlayer(url: String) {

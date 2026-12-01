@@ -1,6 +1,7 @@
 package dev.gnesny.tunelist.di
 
 import android.content.Context
+import com.google.gson.Gson
 import dev.gnesny.tunelist.App
 import dev.gnesny.tunelist.search.data.DtoTrackMapper
 import dev.gnesny.tunelist.search.data.GsonConverter
@@ -14,7 +15,6 @@ import dev.gnesny.tunelist.search.domain.api.TrackInteractor
 import dev.gnesny.tunelist.search.domain.api.TrackRepository
 import dev.gnesny.tunelist.search.presentation.SearchViewModel
 import dev.gnesny.tunelist.search.ui.SearchScreenUiStateMapper
-import com.google.gson.Gson
 import org.koin.android.ext.koin.androidContext
 import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.dsl.module
@@ -26,13 +26,13 @@ val searchModule = module {
     viewModel<SearchViewModel> {
         SearchViewModel(
             searchInteractor = get(),
-            searchScreenUiStateMapper = SearchScreenUiStateMapper()
+            searchScreenUiStateMapper = SearchScreenUiStateMapper(),
         )
     }
 
     single<TrackInteractor> {
         TrackInteractorImpl(
-            repository = get()
+            repository = get(),
         )
     }
 
@@ -40,7 +40,7 @@ val searchModule = module {
         TrackRepositoryImpl(
             networkClient = get(),
             dtoTrackMapper = get(),
-            localTrackStorage = get()
+            localTrackStorage = get(),
         )
     }
 
@@ -71,7 +71,7 @@ val searchModule = module {
 
     single<GsonConverter> {
         GsonConverter(
-            gson = get()
+            gson = get(),
         )
     }
 
@@ -86,5 +86,4 @@ val searchModule = module {
     single<App> {
         App.instance
     }
-
 }

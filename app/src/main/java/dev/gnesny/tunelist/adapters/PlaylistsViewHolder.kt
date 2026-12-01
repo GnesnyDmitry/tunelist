@@ -10,7 +10,7 @@ import dev.gnesny.tunelist.domain.models.Playlist
 
 class PlaylistsViewHolder(
     parent: ViewGroup,
-    private val action: ((Playlist) -> Unit)?
+    private val action: ((Playlist) -> Unit)?,
 ) : BaseViewHolder<Playlist>(parent, R.layout.playlist_item) {
 
     private val playlistName: TextView = itemView.findViewById(R.id.playlist_name)
@@ -25,7 +25,7 @@ class PlaylistsViewHolder(
         playlistTrackCount.text = itemView.context.resources.getQuantityString(
             R.plurals.track_count,
             item.trackCount,
-            item.trackCount
+            item.trackCount,
         )
         val uri = item.uri.takeIf { !it.isNullOrEmpty() }
 

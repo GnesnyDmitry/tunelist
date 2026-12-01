@@ -1,13 +1,11 @@
 package dev.gnesny.tunelist.search.data
 
 import dev.gnesny.tunelist.domain.models.Track
-import dev.gnesny.tunelist.search.data.dto.TrackSearchRequest
-import dev.gnesny.tunelist.search.domain.api.TrackRepository
 import dev.gnesny.tunelist.search.data.dto.TrackResponse
+import dev.gnesny.tunelist.search.data.dto.TrackSearchRequest
 import dev.gnesny.tunelist.search.data.network.NetworkClient
 import dev.gnesny.tunelist.search.domain.ResponseState
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
+import dev.gnesny.tunelist.search.domain.api.TrackRepository
 
 class TrackRepositoryImpl(
     private val networkClient: NetworkClient,
@@ -15,12 +13,11 @@ class TrackRepositoryImpl(
     private val localTrackStorage: LocalTrackStorage,
 ) : TrackRepository {
     override suspend fun searchTrack(expression: String): ResponseState {
-
         val response = networkClient.doRequest(TrackSearchRequest(expression))
 
-        return when(response.resultCode) {
+        return when (response.resultCode) {
             in 200..300 -> dtoTrackMapper.map(response as TrackResponse)
-            in 400..500-> ResponseState.Error
+            in 400..500 -> ResponseState.Error
             in 500..600 -> ResponseState.NoConnect
             -1 -> ResponseState.NoConnect
             else -> ResponseState.NoData()

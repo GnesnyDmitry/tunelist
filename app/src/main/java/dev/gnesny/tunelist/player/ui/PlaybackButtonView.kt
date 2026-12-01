@@ -14,7 +14,7 @@ import dev.gnesny.tunelist.R
 class PlaybackButtonView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0
+    defStyleAttr: Int = 0,
 ) : View(context, attrs, defStyleAttr) {
 
     private var listener: (() -> Unit)? = null
@@ -34,7 +34,6 @@ class PlaybackButtonView @JvmOverloads constructor(
         pauseResId = typedArray.getResourceId(R.styleable.PlaybackButtonView_iconPause, 0)
 
         typedArray.recycle()
-
     }
 
     fun addListener(action: () -> Unit) {
@@ -68,7 +67,6 @@ class PlaybackButtonView @JvmOverloads constructor(
         return true
     }
 
-
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
 
@@ -80,7 +78,7 @@ class PlaybackButtonView @JvmOverloads constructor(
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         val size = resolveSizeAndState(100, widthMeasureSpec, 0).coerceAtMost(
-            resolveSizeAndState(100, heightMeasureSpec, 0)
+            resolveSizeAndState(100, heightMeasureSpec, 0),
         )
         setMeasuredDimension(size, size)
     }

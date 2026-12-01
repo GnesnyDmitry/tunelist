@@ -15,6 +15,7 @@ import dev.gnesny.tunelist.compose.Placeholder
 import dev.gnesny.tunelist.compose.TrackListItem
 import dev.gnesny.tunelist.domain.models.Track
 import dev.gnesny.tunelist.media.presentation.FavoriteTracksViewModel
+import dev.gnesny.tunelist.player.ui.PlayerActivity
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
@@ -25,21 +26,18 @@ fun FavoriteTracksScreen() {
 
     FavoriteTracksScreenContent(
         state = viewModel.favoriteTracksUiStateMapper.map(state),
-        onClickTrack = { viewModel.openPlayerActivity(context, it) }
+        onClickTrack = { PlayerActivity.start(context, it) },
     )
 }
 
 @Composable
-fun FavoriteTracksScreenContent(
-    state: FavoriteTracksUiState,
-    onClickTrack: (Track) -> Unit
-) {
+fun FavoriteTracksScreenContent(state: FavoriteTracksUiState, onClickTrack: (Track) -> Unit) {
     Column {
         if (state.tracks.isNotEmpty()) {
             LazyColumn(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(vertical = 10.dp, horizontal = 10.dp)
+                    .padding(vertical = 10.dp, horizontal = 10.dp),
             ) {
                 items(state.tracks) { track ->
                     TrackListItem(track, onClickTrack)
@@ -47,6 +45,5 @@ fun FavoriteTracksScreenContent(
             }
         }
         Placeholder(state.isPlaceholderVisible, state.placeholder, state.placeholderText)
-
     }
 }

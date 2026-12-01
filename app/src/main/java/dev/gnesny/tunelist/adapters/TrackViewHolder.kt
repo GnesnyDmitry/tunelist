@@ -12,7 +12,7 @@ import java.util.Locale
 
 class TrackViewHolder(
     parent: ViewGroup,
-    private val action: ((Track) -> Unit)?
+    private val action: ((Track) -> Unit)?,
 ) : BaseViewHolder<Track>(parent, R.layout.track_view) {
 
     private val pictureTrack: ImageView = itemView.findViewById(R.id.picture_track)

@@ -1,12 +1,12 @@
 package dev.gnesny.tunelist.di
 
 import androidx.room.Room
-import dev.gnesny.tunelist.db.PlaylistDataBase.PlaylistConverter
-import dev.gnesny.tunelist.db.PlaylistDataBase.PlaylistDataBase
-import dev.gnesny.tunelist.db.PlaylistDataBase.PlaylistRepositoryImpl
-import dev.gnesny.tunelist.db.TracksDataBase.TracksDataBase
+import dev.gnesny.tunelist.db.playlists.PlaylistConverter
+import dev.gnesny.tunelist.db.playlists.PlaylistDataBase
+import dev.gnesny.tunelist.db.playlists.PlaylistRepositoryImpl
+import dev.gnesny.tunelist.db.tracks.TracksDataBase
 import dev.gnesny.tunelist.domain.interactor.PlaylistDbInteractor
-import dev.gnesny.tunelist.domain.interactor.PlaylistDbDbInteractorImpl
+import dev.gnesny.tunelist.domain.interactor.PlaylistDbInteractorImpl
 import dev.gnesny.tunelist.domain.repository.PlaylistRepository
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.module
@@ -26,13 +26,13 @@ val dataBaseModule = module {
     factory<PlaylistRepository> {
         PlaylistRepositoryImpl(
             playlistConverter = PlaylistConverter(),
-            dataBase = get()
+            dataBase = get(),
         )
     }
 
     single<PlaylistDbInteractor> {
-        PlaylistDbDbInteractorImpl(
-            playlistRepository = get()
+        PlaylistDbInteractorImpl(
+            playlistRepository = get(),
         )
     }
 }

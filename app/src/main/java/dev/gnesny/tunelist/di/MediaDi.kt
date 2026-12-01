@@ -1,10 +1,10 @@
 package dev.gnesny.tunelist.di
 
-import dev.gnesny.tunelist.db.TracksDataBase.TrackConverter
+import dev.gnesny.tunelist.db.tracks.TrackConverter
 import dev.gnesny.tunelist.media.data.FavoriteTracksRepositoryImpl
 import dev.gnesny.tunelist.media.domain.FavoriteTracksRepository
 import dev.gnesny.tunelist.media.domain.interactor.FavoriteTracksInteractor
-import dev.gnesny.tunelist.media.domain.interactor.FavoriteTracksInteractorIpml
+import dev.gnesny.tunelist.media.domain.interactor.FavoriteTracksInteractorImpl
 import dev.gnesny.tunelist.media.presentation.FavoriteTracksViewModel
 import dev.gnesny.tunelist.media.presentation.MediaViewModel
 import dev.gnesny.tunelist.media.presentation.PlaylistsViewModel
@@ -18,13 +18,13 @@ val mediaModule = module {
     factory<FavoriteTracksRepository> {
         FavoriteTracksRepositoryImpl(
             tracksDataBase = get(),
-            trackConverter = TrackConverter()
+            trackConverter = TrackConverter(),
         )
     }
 
     single<FavoriteTracksInteractor> {
-        FavoriteTracksInteractorIpml(
-            favoriteTracksRepository = get()
+        FavoriteTracksInteractorImpl(
+            favoriteTracksRepository = get(),
         )
     }
 
@@ -33,15 +33,14 @@ val mediaModule = module {
     viewModel {
         FavoriteTracksViewModel(
             interactor = get(),
-            favoriteTracksUiStateMapper = FavoriteTracksUiStateMapper()
+            favoriteTracksUiStateMapper = FavoriteTracksUiStateMapper(),
         )
     }
 
     viewModel {
         PlaylistsViewModel(
             playlistDbInteractor = get(),
-            playlistScreenUiStateMapper = PlaylistScreenUiStateMapper()
+            playlistScreenUiStateMapper = PlaylistScreenUiStateMapper(),
         )
     }
 }
-

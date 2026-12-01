@@ -1,11 +1,8 @@
 package dev.gnesny.tunelist.search.presentation
 
-import android.content.Context
-import android.content.Intent
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dev.gnesny.tunelist.domain.models.Track
-import dev.gnesny.tunelist.player.ui.PlayerActivity
 import dev.gnesny.tunelist.search.domain.ResponseState
 import dev.gnesny.tunelist.search.domain.ResponseState.Content
 import dev.gnesny.tunelist.search.domain.ResponseState.Error
@@ -14,8 +11,8 @@ import dev.gnesny.tunelist.search.domain.ResponseState.NoData
 import dev.gnesny.tunelist.search.domain.api.TrackInteractor
 import dev.gnesny.tunelist.search.ui.SearchScreenUiStateMapper
 import dev.gnesny.tunelist.search.ui.model.SearchViewState
-import dev.gnesny.tunelist.tools.DELAY1000L
-import dev.gnesny.tunelist.tools.TRACK_KEY
+import dev.gnesny.tunelist.util.DELAY1000L
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.channels.BufferOverflow
@@ -33,7 +30,8 @@ import kotlinx.coroutines.launch
 
 class SearchViewModel(
     private val searchInteractor: TrackInteractor,
-    val searchScreenUiStateMapper: SearchScreenUiStateMapper
+    val searchScreenUiStateMapper: SearchScreenUiStateMapper,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO,
 ) : ViewModel() {
 
     private val trackListHistory = mutableListOf<Track>()
@@ -41,7 +39,7 @@ class SearchViewModel(
     private val queryFlow = MutableSharedFlow<String>(
         replay = 1,
         extraBufferCapacity = 0,
-        onBufferOverflow = BufferOverflow.DROP_OLDEST
+        onBufferOverflow = BufferOverflow.DROP_OLDEST,
     )
 
     private val searchViewState = MutableStateFlow<SearchViewState>(SearchViewState.Default)
@@ -51,23 +49,22 @@ class SearchViewModel(
         .debounce(DELAY1000L)
         .distinctUntilChanged()
         .map(::mapToSearchViewState)
-
-        .flowOn(Dispatchers.IO)
+        .flowOn(ioDispatcher)
 
     val resultFlow: Flow<SearchViewState> = merge(
         searchViewState,
-        searchViewStateFlow
+        searchViewStateFlow,
     )
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5000),
-            initialValue = SearchViewState.Default
+            initialValue = SearchViewState.Default,
         )
 
     private suspend fun mapToSearchViewState(query: String): SearchViewState {
         return if (query.isEmpty()) {
             SearchViewState.HistoryContent(
-                searchInteractor.getTracksFromLocalStorage(HISTORY_KEY)
+                searchInteractor.getTracksFromLocalStorage(HISTORY_KEY),
             )
         } else {
             getViewState(searchInteractor.searchTracks(query))
@@ -87,16 +84,8 @@ class SearchViewModel(
         trackListHistory.addAll(searchInteractor.getTracksFromLocalStorage(HISTORY_KEY))
     }
 
-    private fun openPlayerActivity(context: Context, track: Track) {
-        val intent = Intent(context, PlayerActivity::class.java)
-        intent.putExtra(TRACK_KEY, track)
-        context.startActivity(intent)
-    }
-
-
-    fun onClickedTrack(track: Track, context: Context) {
-        openPlayerActivity(context, track)
-        viewModelScope.launch(Dispatchers.IO) {
+    fun onClickedTrack(track: Track) {
+        viewModelScope.launch(ioDispatcher) {
             searchInteractor.saveTrackToLocalStorage(HISTORY_KEY, trackListHistory, track)
         }
     }
@@ -107,21 +96,19 @@ class SearchViewModel(
     }
 
     fun onTextChange(text: String) {
-            queryFlow.tryEmit(text)
+        queryFlow.tryEmit(text)
     }
 
     fun showHistoryContent() {
-        println("qqq showHistory")
         searchViewState.tryEmit(SearchViewState.Loading)
         searchViewState.tryEmit(
             SearchViewState.HistoryContent(
-                searchInteractor.getTracksFromLocalStorage(HISTORY_KEY)
-            )
+                searchInteractor.getTracksFromLocalStorage(HISTORY_KEY),
+            ),
         )
     }
 
     fun hideHistory() {
-        println("qqq hideHistory")
         searchViewState.tryEmit(SearchViewState.Default)
     }
 

@@ -5,10 +5,8 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.sp
-import dev.gnesny.tunelist.R
 
 @Immutable
 data class CustomColors(
@@ -25,7 +23,7 @@ data class CustomTypography(
     val small: TextStyle,
     val secondSmall: TextStyle,
     val medium: TextStyle,
-    val large: TextStyle
+    val large: TextStyle,
 )
 
 val LightCustomColor = CustomColors(
@@ -34,7 +32,7 @@ val LightCustomColor = CustomColors(
     secondBackground = Color(0xFF1A1B22),
     secondText = Color(0xFFFFFFFF),
     thirdText = Color(0xFFAEAFB4),
-    textField = Color(0xFFE6E8EB)
+    textField = Color(0xFFE6E8EB),
 )
 
 val DarkCustomColor = CustomColors(
@@ -52,24 +50,24 @@ val LightCustomTypography = CustomTypography(
     small = TextStyle(fontSize = 11.sp, fontFamily = YPText),
     secondSmall = TextStyle(fontSize = 16.sp, fontFamily = YPText),
     medium = TextStyle(fontSize = 19.sp, fontFamily = YPText),
-    large = TextStyle(fontSize = 22.sp, fontFamily = YPText)
+    large = TextStyle(fontSize = 22.sp, fontFamily = YPText),
 )
 
 val DarkCustomTypography = CustomTypography(
     small = TextStyle(fontSize = 11.sp, fontFamily = YPText),
     secondSmall = TextStyle(fontSize = 16.sp, fontFamily = YPText),
     medium = TextStyle(fontSize = 19.sp, fontFamily = YPText),
-    large = TextStyle(fontSize = 22.sp, fontFamily = YPText)
+    large = TextStyle(fontSize = 22.sp, fontFamily = YPText),
 )
 
 object CustomTheme {
     val colors: CustomColors
-    @Composable
-    get() = LocalCustomColors.current
+        @Composable
+        get() = LocalCustomColors.current
 
     val typography: CustomTypography
-    @Composable
-    get() = LocalCustomTypography.current
+        @Composable
+        get() = LocalCustomTypography.current
 }
 
 val LocalCustomColors = staticCompositionLocalOf<CustomColors> { error("No colors provided") }

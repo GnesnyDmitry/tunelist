@@ -43,19 +43,17 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
-import dev.gnesny.tunelist.theme.CustomTheme
-import dev.gnesny.tunelist.compose.Placeholder
 import dev.gnesny.tunelist.R
+import dev.gnesny.tunelist.compose.Placeholder
 import dev.gnesny.tunelist.compose.TrackListItem
 import dev.gnesny.tunelist.domain.models.Track
+import dev.gnesny.tunelist.player.ui.PlayerActivity
 import dev.gnesny.tunelist.search.presentation.SearchViewModel
 import dev.gnesny.tunelist.search.ui.model.SearchViewState
-
+import dev.gnesny.tunelist.theme.CustomTheme
 
 @Composable
-fun SearchScreen(
-    viewModel: SearchViewModel,
-) {
+fun SearchScreen(viewModel: SearchViewModel) {
     val state by viewModel.resultFlow.collectAsState(initial = SearchViewState.Default)
     var query by remember { mutableStateOf("") }
     val context = LocalContext.current
@@ -67,10 +65,13 @@ fun SearchScreen(
             query = it
             viewModel.onTextChange(it)
         },
-        onClickTrack = { viewModel.onClickedTrack(it, context = context) },
+        onClickTrack = {
+            viewModel.onClickedTrack(it)
+            PlayerActivity.start(context, it)
+        },
         onClickHistoryClear = { viewModel.onClickedBtnClearHistory() },
         onFocusTextField = { viewModel.showHistoryContent() },
-        onUnFocusTextField = { viewModel.hideHistory() }
+        onUnFocusTextField = { viewModel.hideHistory() },
     )
 }
 
@@ -98,10 +99,11 @@ fun SearchScreenContent(
                 title = {
                     Text(
                         style = CustomTheme.typography.medium,
-                        text = stringResource(R.string.search)
+                        text = stringResource(R.string.search),
                     )
-                })
-        }
+                },
+            )
+        },
     ) { paddingValues ->
 
         Column(
@@ -109,7 +111,7 @@ fun SearchScreenContent(
                 .fillMaxSize()
                 .padding(paddingValues)
                 .background(CustomTheme.colors.background),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Box(
                 modifier = Modifier
@@ -119,8 +121,7 @@ fun SearchScreenContent(
                     .padding(top = 8.dp)
                     .clip(shape = RoundedCornerShape(15.dp))
                     .background(CustomTheme.colors.textField),
-            )
-            {
+            ) {
                 BasicTextField(
                     modifier = Modifier
                         .fillMaxSize()
@@ -150,7 +151,7 @@ fun SearchScreenContent(
                                         painter = painterResource(R.drawable.ic_clear_text),
                                         contentDescription = null,
                                         modifier = Modifier
-                                            .clickable { onQueryChange("") }
+                                            .clickable { onQueryChange("") },
                                     )
                                 }
                             },
@@ -160,10 +161,10 @@ fun SearchScreenContent(
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                             interactionSource = remember { MutableInteractionSource() },
                             colors = TextFieldDefaults.textFieldColors(
-                                backgroundColor = Color.Transparent
-                            )
+                                backgroundColor = Color.Transparent,
+                            ),
                         )
-                    }
+                    },
                 )
             }
 
@@ -174,12 +175,11 @@ fun SearchScreenContent(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .imePadding()
+                    .imePadding(),
             ) {
-
                 LazyColumn(
                     modifier = Modifier
-                        .fillMaxSize()
+                        .fillMaxSize(),
                 ) {
                     items(state.tracks) { track ->
                         TrackListItem(track, onClickTrack)
@@ -194,12 +194,12 @@ fun SearchScreenContent(
                         shape = RoundedCornerShape(22.dp),
                         colors = ButtonDefaults.buttonColors(
                             backgroundColor = CustomTheme.colors.secondBackground,
-                            contentColor = CustomTheme.colors.secondText
-                        )
+                            contentColor = CustomTheme.colors.secondText,
+                        ),
                     ) {
                         Text(
                             style = CustomTheme.typography.secondSmall,
-                            text = stringResource(R.string.clear_history)
+                            text = stringResource(R.string.clear_history),
                         )
                     }
                 }
@@ -215,7 +215,7 @@ fun HistoryHeader(isVisible: Boolean) {
             style = CustomTheme.typography.medium,
             color = CustomTheme.colors.text,
             modifier = Modifier.padding(vertical = 20.dp),
-            text = stringResource(R.string.history_search)
+            text = stringResource(R.string.history_search),
         )
     }
 }
